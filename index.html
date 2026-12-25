@@ -3,140 +3,368 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chocolate explosion 🍫</title>
+    <title>Un pequeño rincón para Mp 🌿</title>
     <style>
+        * { box-sizing: border-box; }
+
         body {
             margin: 0;
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #f8eee5;
-            font-family: Arial, sans-serif;
-            overflow: hidden;
+            font-family: 'Georgia', serif;
+            background: #f4efe6;
+            color: #4a3f35;
+            overflow-x: hidden;
+            cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><text y='20' font-size='20'>🌿</text></svg>") 12 12, auto;
         }
 
-        .container {
-            text-align: center;
-            color: #68432e;
-            position: relative;
-            z-index: 2;
-        }
-
-        button {
-            background: #795139;
-            color: white;
-            border: none;
-            padding: 18px 35px;
-            border-radius: 30px;
-            font-size: 18px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        button:hover {
-            background: #a47550;
-            transform: scale(1.08);
-        }
-
-        .particle {
+        /* Fondo scrapbook con textura suave */
+        body::before {
+            content: "";
             position: fixed;
-            border-radius: 50%;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(140, 160, 110, 0.15), transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(180, 150, 110, 0.12), transparent 45%),
+                repeating-linear-gradient(0deg, rgba(0,0,0,0.02) 0 2px, transparent 2px 4px);
             pointer-events: none;
-            z-index: 10;
-            animation: explode 1.2s ease-out forwards;
+            z-index: 0;
         }
 
-        @keyframes explode {
-            0% {
-                transform: translate(0, 0) scale(1);
-                opacity: 1;
-            }
+        .pagina {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
 
-            100% {
-                transform: translate(var(--x), var(--y))
-                           rotate(720deg) scale(0);
-                opacity: 0;
-            }
+        /* Cabecera tipo etiqueta */
+        .etiqueta {
+            display: inline-block;
+            background: #8a9a6b;
+            color: #f4efe6;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: Arial, sans-serif;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: clamp(32px, 6vw, 56px);
+            margin: 0 0 8px;
+            color: #5a4a3a;
+            line-height: 1.1;
+        }
+
+        h1 span {
+            color: #7a8a5a;
+        }
+
+        .subtitulo {
+            font-size: 18px;
+            color: #6b5d4f;
+            margin-bottom: 36px;
+            font-style: italic;
+        }
+
+        /* Tarjetas tipo recorte de diario */
+        .tarjeta {
+            background: #fffaf2;
+            border: 1px solid #e0d6c2;
+            border-radius: 6px;
+            padding: 24px;
+            margin-bottom: 28px;
+            box-shadow: 4px 4px 0 rgba(120, 100, 70, 0.12);
+            position: relative;
+            transform: rotate(-0.6deg);
+            transition: transform 0.3s ease;
+        }
+
+        .tarjeta:nth-child(even) {
+            transform: rotate(0.6deg);
+        }
+
+        .tarjeta:hover {
+            transform: rotate(0deg) scale(1.01);
+        }
+
+        /* Cinta adhesiva decorativa */
+        .tarjeta::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 24px;
+            width: 70px;
+            height: 20px;
+            background: rgba(200, 180, 140, 0.55);
+            transform: rotate(-3deg);
+            border-radius: 2px;
+        }
+
+        .tarjeta h2 {
+            margin: 0 0 12px;
+            font-size: 22px;
+            color: #5a4a3a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tarjeta p {
+            margin: 0 0 12px;
+            line-height: 1.6;
+            color: #6b5d4f;
+        }
+
+        /* Botones tipo sticker */
+        .boton {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #8a9a6b;
+            color: #fffaf2;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 24px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 2px 2px 0 rgba(90, 74, 58, 0.25);
+            text-decoration: none;
+        }
+
+        .boton:hover {
+            background: #7a8a5a;
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 rgba(90, 74, 58, 0.25);
+        }
+
+        .boton:active {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 rgba(90, 74, 58, 0.25);
+        }
+
+        .boton.secundario {
+            background: #c9a227;
+        }
+
+        .boton.secundario:hover {
+            background: #b8921f;
+        }
+
+        /* Gatito interactivo */
+        .gatito {
+            font-size: 64px;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.15s;
+            display: inline-block;
+        }
+
+        .gatito:hover {
+            transform: scale(1.1) rotate(-3deg);
+        }
+
+        .gatito:active {
+            transform: scale(0.95);
+        }
+
+        .mensaje-gato {
+            text-align: center;
+            font-style: italic;
+            color: #7a8a5a;
+            min-height: 24px;
+            margin-top: 8px;
+            font-size: 15px;
+        }
+
+        /* Carta final oculta */
+        .carta-final {
+            display: none;
+            background: #fffaf2;
+            border: 2px dashed #8a9a6b;
+            border-radius: 8px;
+            padding: 28px;
+            margin-top: 24px;
+            text-align: center;
+            font-family: 'Georgia', serif;
+            color: #5a4a3a;
+            line-height: 1.7;
+        }
+
+        .carta-final.visible {
+            display: block;
+            animation: aparecer 0.6s ease;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pie de página */
+        .pie {
+            text-align: center;
+            font-size: 13px;
+            color: #9a8a7a;
+            margin-top: 40px;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Partículas suaves de hojas */
+        .hoja {
+            position: fixed;
+            pointer-events: none;
+            font-size: 18px;
+            opacity: 0.6;
+            animation: caer 8s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes caer {
+            0% { transform: translateY(-40px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .tarjeta { padding: 18px; }
+            h1 { font-size: 32px; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Chocolate explosion! 🍫</h1>
-        <p>Presiona el botón ♡</p>
+    <div class="pagina">
+        <span class="etiqueta">a little surprise · 001</span>
 
-        <button id="chocolateBtn">
-            ¡EXPLOTAR! 🤎
-        </button>
+        <h1>Hey, <span>Mp</span> 🌿</h1>
+        <p class="subtitulo">
+            Este pequeño rincón es para ti. Un lugar con algunas cositas que podrían gustarte,
+            pequeños detalles y una sorpresa que alguien preparó especialmente para ti.
+        </p>
 
-        <div id="particles"></div>
+        <!-- Tarjeta 1: Gatito -->
+        <div class="tarjeta">
+            <h2>🐈 Un compañero para el camino</h2>
+            <p>Hay un gatito que te está esperando. Tócalo, acarícialo, y a lo mejor te dice algo.</p>
+            <div style="text-align:center;">
+                <div class="gatito" id="gatito">🐱</div>
+                <div class="mensaje-gato" id="mensajeGato">tócalo ♡</div>
+            </div>
+        </div>
+
+        <!-- Tarjeta 2: Soundtrack -->
+        <div class="tarjeta">
+            <h2>🎸 Soundtrack</h2>
+            <p>
+                Rock, hip hop, jazz, R&B… ELO, Van Halen. Aquí hay un rincón para escuchar
+                algo mientras exploras el resto.
+            </p>
+            <button class="boton" onclick="reproducirMusica()">▶ Reproducir mi vibra</button>
+        </div>
+
+        <!-- Tarjeta 3: Nostalgia -->
+        <div class="tarjeta">
+            <h2>🥷 Nostalgia</h2>
+            <p>
+                Ninjago, Kipo, Guardianes de la Galaxia. Bully, GTA, RDR, COD, Rayman, TWD,
+                Assassin's Creed… hay mucho por recordar.
+            </p>
+            <button class="boton secundario" onclick="mostrarMensajeNostalgia()">✨ Abrir recuerdo</button>
+            <p id="mensajeNostalgia" style="margin-top:12px; display:none; font-style:italic;"></p>
+        </div>
+
+        <!-- Tarjeta 4: Antojitos -->
+        <div class="tarjeta">
+            <h2>🍫 Antojitos</h2>
+            <p>
+                Ajiaco, lasaña, chocolate negro y gomitas. Prioridades correctas, sinceramente.
+            </p>
+        </div>
+
+        <!-- Tarjeta 5: Sorpresa final -->
+        <div class="tarjeta" style="text-align:center;">
+            <h2>💌 La sorpresa</h2>
+            <p>Cuando estés lista, abre esto. No hay prisa.</p>
+            <button class="boton" onclick="abrirCarta()">Abrir mi regalo ✿</button>
+
+            <div class="carta-final" id="cartaFinal">
+                <p><strong>Para Mp 💚</strong></p>
+                <p>
+                    Gracias por ser quien eres: por las risas, por los gustos variados,
+                    por Ninjago y por dormir y comer como prioridades.
+                </p>
+                <p>
+                    Este pequeño rincón fue hecho pensando en ti, con cariño y un poquito
+                    de caos. Espero que te saque una sonrisa.
+                </p>
+                <p style="margin-top:18px;">— alguien que te aprecia ♡</p>
+            </div>
+        </div>
+
+        <p class="pie">made with a little bit of affection ♡</p>
     </div>
 
     <script>
-        const button = document.getElementById("chocolateBtn");
-
-        // 👇 Redirige a sorpresa.html (ruta relativa al mismo directorio)
-        const REDIRECT_URL = "./sorpresa.html";
-
-        const colors = [
-            "#4B2E20",
-            "#68432E",
-            "#795139",
-            "#946B50",
-            "#B58A68",
-            "#D2A679",
-            "#E8C3A0"
+        // 🐱 Gatito interactivo
+        const gatito = document.getElementById("gatito");
+        const mensajeGato = document.getElementById("mensajeGato");
+        const frasesGato = [
+            "miau ♡",
+            "¿dormimos? 😴",
+            "tengo hambre 🍫",
+            "te estaba esperando",
+            "acaricíame otra vez",
+            "Ninjago es cine 🥷",
+            "no olvides comer algo rico",
+            "miau miau (traducción: eres genial)"
         ];
+        let indiceGato = 0;
 
-        let exploding = false; // evita dobles clics mientras dura la explosión
-
-        button.addEventListener("click", () => {
-            if (exploding) return;
-            exploding = true;
-
-            const width = window.innerWidth;
-            const height = window.innerHeight;
-
-            for (let i = 0; i < 100; i++) {
-                const particle = document.createElement("div");
-                particle.classList.add("particle");
-
-                // Posición inicial aleatoria en TODA la pantalla (mancha)
-                const startX = Math.random() * width;
-                const startY = Math.random() * height;
-
-                particle.style.left = startX + "px";
-                particle.style.top = startY + "px";
-
-                particle.style.background =
-                    colors[Math.floor(Math.random() * colors.length)];
-
-                const angle = Math.random() * Math.PI * 2;
-                const distance = Math.random() * 120 + 20;
-
-                const moveX = Math.cos(angle) * distance;
-                const moveY = Math.sin(angle) * distance;
-
-                particle.style.setProperty("--x", moveX + "px");
-                particle.style.setProperty("--y", moveY + "px");
-
-                const size = Math.random() * 25 + 10;
-                particle.style.width = size + "px";
-                particle.style.height = size + "px";
-
-                document.body.appendChild(particle);
-
-                setTimeout(() => {
-                    particle.remove();
-                }, 1200);
-            }
-
-            // 🔁 Redirige cuando termina la animación (1.2 s)
+        gatito.addEventListener("click", () => {
+            mensajeGato.textContent = frasesGato[indiceGato];
+            indiceGato = (indiceGato + 1) % frasesGato.length;
+            gatito.style.transform = "scale(1.2) rotate(-6deg)";
             setTimeout(() => {
-                window.location.href = REDIRECT_URL;
-            }, 1200);
+                gatito.style.transform = "";
+            }, 200);
         });
+
+        // 🎸 Música (sin archivo externo: solo un mensaje simbólico)
+        function reproducirMusica() {
+            alert("🎶 Aquí iría tu canción favorita. Pon ELO o Van Halen y sigue explorando ♡");
+        }
+
+        // 🥷 Nostalgia
+        function mostrarMensajeNostalgia() {
+            const el = document.getElementById("mensajeNostalgia");
+            el.textContent = "«Lo que sea que estés recordando, seguro fue bueno.» 🥷✨";
+            el.style.display = "block";
+        }
+
+        // 💌 Carta final
+        function abrirCarta() {
+            const carta = document.getElementById("cartaFinal");
+            carta.classList.toggle("visible");
+        }
+
+        // 🌿 Hojas cayendo suavemente
+        const hojas = ["🌿", "🍃", "✨", "🌱"];
+        for (let i = 0; i < 8; i++) {
+            const hoja = document.createElement("div");
+            hoja.classList.add("hoja");
+            hoja.textContent = hojas[Math.floor(Math.random() * hojas.length)];
+            hoja.style.left = Math.random() * 100 + "vw";
+            hoja.style.animationDelay = Math.random() * 8 + "s";
+            hoja.style.animationDuration = (6 + Math.random() * 6) + "s";
+            document.body.appendChild(hoja);
+        }
     </script>
 </body>
 </html>
