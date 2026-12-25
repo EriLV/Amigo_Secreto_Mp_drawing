@@ -23,6 +23,7 @@
                       radial-gradient(circle at 70% 60%, #e8e0c8 1px, transparent 1px);
     background-size: 40px 40px;
     overflow-x: hidden;
+    transition: background .6s;
   }
   .cinta{
     position: absolute; top:-10px; left:50%; transform: translateX(-50%) rotate(-2deg);
@@ -37,11 +38,40 @@
     color: var(--verde); line-height:1;
   }
   header p{ margin-top:10px; font-size:1.05rem; color: var(--marron); }
-  .badge{
-    display:inline-block; margin-top:18px; padding:6px 14px;
-    background: var(--verde); color: var(--papel); border-radius: 20px;
-    font-size:.8rem; letter-spacing:1px;
+
+  /* Botón navideño grande */
+  .btn-navidad{
+    display: inline-block;
+    margin: 28px auto 0;
+    padding: 18px 42px;
+    background: linear-gradient(135deg, var(--verde) 0%, var(--verde-claro) 100%);
+    color: var(--papel);
+    border: none;
+    border-radius: 50px;
+    font-family: 'Caveat', cursive;
+    font-size: clamp(1.4rem, 3.5vw, 2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(122,139,92,.35);
+    transition: transform .2s, box-shadow .2s;
+    max-width: 90%;
   }
+  .btn-navidad:hover{
+    transform: translateY(-3px) rotate(-1deg);
+    box-shadow: 0 12px 26px rgba(122,139,92,.45);
+  }
+  .btn-navidad:active{ transform: scale(0.97); }
+  .btn-navidad small{
+    display: block;
+    font-family: 'Quicksand', sans-serif;
+    font-size: .72rem;
+    font-weight: 400;
+    opacity: .85;
+    margin-top: 6px;
+    letter-spacing: 1px;
+  }
+
   main{ max-width: 900px; margin: 0 auto; padding: 20px; }
   section{
     background: var(--papel);
@@ -51,6 +81,7 @@
     position: relative;
     box-shadow: 0 6px 18px rgba(92,74,50,.12);
     transform: rotate(-0.4deg);
+    scroll-margin-top: 20px;
   }
   section:nth-child(even){ transform: rotate(0.5deg); }
   section::before{
@@ -72,24 +103,24 @@
   .card:hover{ transform: translateY(-3px) rotate(-1deg); background: #f4f8ec; }
   .card .emoji{ font-size:1.6rem; display:block; margin-bottom:6px; }
   .card.revelado{ background: var(--verde-claro); color:#fff; border-style:solid; }
-  /* Gatito */
+
   #gatito{
     font-size: 4rem; text-align:center; cursor:pointer; user-select:none;
     transition: transform .2s; display:block; margin: 10px auto;
   }
   #gatito:active{ transform: scale(0.9); }
   #gatitoMsg{ text-align:center; font-family:'Caveat', cursive; font-size:1.5rem; color:var(--verde); min-height:2rem; }
-  /* Botón siesta */
+
   #siestaBtn{
     display:block; margin: 20px auto 0; padding:10px 22px; border:none;
     background: var(--verde); color: var(--papel); border-radius: 25px;
     font-family:'Quicksand', sans-serif; font-weight:600; cursor:pointer;
   }
-  body.siesta{ background: #1a1a1a; color: #e0e0e0; transition: .6s; }
+  body.siesta{ background: #1a1a1a; color: #e0e0e0; }
   body.siesta section{ background:#2a2a2a; color:#e0e0e0; box-shadow: none; }
   .zzz{ position:fixed; top:40%; left:50%; font-size:2rem; opacity:0; pointer-events:none; animation: flotar 3s ease-out forwards; }
   @keyframes flotar{ to{ transform: translateY(-120px); opacity:0; } 50%{ opacity:1; } }
-  /* Carta final */
+
   .carta{
     background: #fff; border:1px solid #e0d8c0; border-radius:6px;
     padding: 20px; font-family:'Caveat', cursive; font-size:1.3rem;
@@ -111,32 +142,32 @@
   <div class="cinta"></div>
   <h1>Un pequeño rincón para Mp 🌿</h1>
   <p>Alguien preparó esto pensando en ti.</p>
-  <span class="badge">SORPRESA · 001</span>
+  <button class="btn-navidad" id="irNavidad">
+    🎄 Feliz Navidad, Mp ✨<br>
+    <span style="font-size:.85em;">espero que la hayas pasado súper bien 💚</span>
+    <small>toca aquí para abrir tu regalo ↓</small>
+  </button>
 </header>
 
 <main>
 
-  <!-- 1. Bienvenida -->
-  <section>
+  <section id="inicio">
     <h2>Hey, Mp ✿</h2>
     <p class="nota">Esto no es un PDF aburrido ni un mensaje que se pierde en una carpeta.<br>Es un lugar pequeño, hecho a mano, con algunas cositas que quizá te saquen una sonrisa. Tómate tu tiempo, hay secretos escondidos.</p>
   </section>
 
-  <!-- 2. Soundtrack -->
   <section>
     <h2>🎸 Soundtrack</h2>
     <p class="nota">Tus bandas y tus ritmos. Toca cada cassette para ver qué sale.</p>
     <div class="grid" id="musica"></div>
   </section>
 
-  <!-- 3. Nostalgia -->
   <section>
     <h2>🥷 Nostalgia</h2>
     <p class="nota">Ninjago, Kipo, Guardianes… y esos juegos que se quedaron contigo.</p>
     <div class="grid" id="nostalgia"></div>
   </section>
 
-  <!-- 4. Gatito -->
   <section>
     <h2>🐈 Compañía</h2>
     <p class="nota">Este gatito también es parte del regalo. Acarícialo (toca varias veces).</p>
@@ -145,14 +176,12 @@
     <button id="siestaBtn">😴 Modo siesta</button>
   </section>
 
-  <!-- 5. Antojitos -->
   <section>
     <h2>🍫 Antojitos</h2>
     <p class="nota">Porque dormir y comer son prioridades correctas.</p>
     <div class="grid" id="comida"></div>
   </section>
 
-  <!-- 6. Sorpresa -->
   <section>
     <h2>💌 Sorpresa</h2>
     <p class="nota">Y al final… una carta.</p>
@@ -170,7 +199,6 @@
 <footer>made with a little bit of affection ♡</footer>
 
 <script>
-  // Datos extraídos de la presentación
   const musica = [
     ['🎸','Rock (todo tipo)','“Sube el volumen, Mp.”'],
     ['🎤','Hip hop','“Para los días con energía.”'],
@@ -189,7 +217,7 @@
     ['🎖️','COD','“Acción.”'],
     ['🏃','Rayman','“Plataformas.”'],
     ['🧟','The Walking Dead','“Decisiones difíciles.”'],
-    ['🗡️','Assassin's Creed','“Historia y sigilo.”']
+    ['🗡️','Assassin\'s Creed','“Historia y sigilo.”']
   ];
   const comida = [
     ['🍲','Ajiaco','“Sí, por favor.”'],
@@ -219,6 +247,11 @@
   render('musica', musica);
   render('nostalgia', nostalgia);
   render('comida', comida);
+
+  // Botón navideño: lleva a las secciones
+  document.getElementById('irNavidad').addEventListener('click', ()=>{
+    document.getElementById('inicio').scrollIntoView({ behavior: 'smooth' });
+  });
 
   // Gatito interactivo
   const gatito = document.getElementById('gatito');
