@@ -3,14 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Un pequeño rincón para Mp 🌿</title>
+<title>Un pequeño rincón para Mp 🎄</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --verde: #7a8b5c;
-    --verde-claro: #a8b98a;
-    --beige: #f3ecd8;
-    --papel: #faf6e9;
+    --verde: #2e6b3e;
+    --verde-claro: #7fb069;
+    --rojo: #b3262e;
+    --rojo-claro: #d9534f;
+    --dorado: #d4a537;
+    --beige: #f6efe0;
+    --papel: #fffaf0;
     --marron: #5c4a32;
     --tinta: #3d3226;
   }
@@ -19,15 +22,31 @@
     font-family: 'Quicksand', sans-serif;
     background: var(--beige);
     color: var(--tinta);
-    background-image: radial-gradient(circle at 20% 30%, #e8e0c8 1px, transparent 1px),
-                      radial-gradient(circle at 70% 60%, #e8e0c8 1px, transparent 1px);
+    background-image:
+      radial-gradient(circle at 20% 30%, #e8dcc0 1px, transparent 1px),
+      radial-gradient(circle at 70% 60%, #e8dcc0 1px, transparent 1px);
     background-size: 40px 40px;
     overflow-x: hidden;
     transition: background .6s;
   }
+
+  /* Nieve cayendo */
+  #nieve{
+    position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden;
+  }
+  .copo{
+    position: absolute; top: -10px; color: #fff;
+    text-shadow: 0 0 6px rgba(255,255,255,.8);
+    animation: caer linear infinite;
+    opacity: .85;
+  }
+  @keyframes caer{
+    to{ transform: translateY(110vh) rotate(360deg); }
+  }
+
   .cinta{
     position: absolute; top:-10px; left:50%; transform: translateX(-50%) rotate(-2deg);
-    background: rgba(168,185,138,.55); width:120px; height:28px;
+    background: rgba(212,165,55,.55); width:120px; height:28px;
     box-shadow: 0 2px 4px rgba(0,0,0,.1);
   }
   header{
@@ -35,31 +54,32 @@
   }
   header h1{
     font-family:'Caveat', cursive; font-size: clamp(2.5rem, 7vw, 4.5rem);
-    color: var(--verde); line-height:1;
+    color: var(--rojo); line-height:1;
+    text-shadow: 2px 2px 0 var(--dorado);
   }
-  header p{ margin-top:10px; font-size:1.05rem; color: var(--marron); }
+  header p{ margin-top:10px; font-size:1.05rem; color: var(--verde); font-weight:600; }
 
   /* Botón navideño grande */
   .btn-navidad{
     display: inline-block;
     margin: 28px auto 0;
     padding: 18px 42px;
-    background: linear-gradient(135deg, var(--verde) 0%, var(--verde-claro) 100%);
-    color: var(--papel);
-    border: none;
+    background: linear-gradient(135deg, var(--rojo) 0%, var(--rojo-claro) 100%);
+    color: #fff;
+    border: 3px solid var(--dorado);
     border-radius: 50px;
     font-family: 'Caveat', cursive;
     font-size: clamp(1.4rem, 3.5vw, 2rem);
     font-weight: 700;
     line-height: 1.15;
     cursor: pointer;
-    box-shadow: 0 8px 20px rgba(122,139,92,.35);
+    box-shadow: 0 8px 20px rgba(179,38,46,.35), 0 0 0 4px rgba(212,165,55,.25);
     transition: transform .2s, box-shadow .2s;
     max-width: 90%;
   }
   .btn-navidad:hover{
     transform: translateY(-3px) rotate(-1deg);
-    box-shadow: 0 12px 26px rgba(122,139,92,.45);
+    box-shadow: 0 12px 26px rgba(179,38,46,.45), 0 0 0 6px rgba(212,165,55,.35);
   }
   .btn-navidad:active{ transform: scale(0.97); }
   .btn-navidad small{
@@ -67,9 +87,29 @@
     font-family: 'Quicksand', sans-serif;
     font-size: .72rem;
     font-weight: 400;
-    opacity: .85;
+    opacity: .9;
     margin-top: 6px;
     letter-spacing: 1px;
+    color: var(--dorado);
+  }
+
+  /* Luces colgantes */
+  .luces{
+    display:flex; justify-content:center; gap: 14px; margin-top: 26px;
+  }
+  .luces span{
+    width: 12px; height: 12px; border-radius: 50%;
+    animation: parpadeo 1.4s infinite alternate;
+  }
+  .luces span:nth-child(1){ background:#e74c3c; animation-delay:0s; }
+  .luces span:nth-child(2){ background:#f1c40f; animation-delay:.2s; }
+  .luces span:nth-child(3){ background:#2ecc71; animation-delay:.4s; }
+  .luces span:nth-child(4){ background:#3498db; animation-delay:.6s; }
+  .luces span:nth-child(5){ background:#e74c3c; animation-delay:.8s; }
+  .luces span:nth-child(6){ background:#f1c40f; animation-delay:1s; }
+  @keyframes parpadeo{
+    from{ opacity:.35; transform: scale(.85); }
+    to{ opacity:1; transform: scale(1.15); }
   }
 
   main{ max-width: 900px; margin: 0 auto; padding: 20px; }
@@ -82,18 +122,19 @@
     box-shadow: 0 6px 18px rgba(92,74,50,.12);
     transform: rotate(-0.4deg);
     scroll-margin-top: 20px;
+    border: 1px solid #e8dcc0;
   }
   section:nth-child(even){ transform: rotate(0.5deg); }
   section::before{
     content:''; position:absolute; top:-9px; left:30px;
-    width:70px; height:18px; background: rgba(168,185,138,.5);
+    width:70px; height:18px; background: rgba(212,165,55,.55);
     transform: rotate(-3deg);
   }
   h2{
-    font-family:'Caveat', cursive; font-size: 2rem; color: var(--verde);
+    font-family:'Caveat', cursive; font-size: 2rem; color: var(--rojo);
     margin-bottom: 8px;
   }
-  .nota{ font-family:'Caveat', cursive; font-size:1.35rem; color: var(--marron); line-height:1.4; }
+  .nota{ font-family:'Caveat', cursive; font-size:1.35rem; color: var(--verde); line-height:1.4; }
   .grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:14px; margin-top:16px; }
   .card{
     background:#fff; border-radius:6px; padding:14px; cursor:pointer;
@@ -102,23 +143,23 @@
   }
   .card:hover{ transform: translateY(-3px) rotate(-1deg); background: #f4f8ec; }
   .card .emoji{ font-size:1.6rem; display:block; margin-bottom:6px; }
-  .card.revelado{ background: var(--verde-claro); color:#fff; border-style:solid; }
+  .card.revelado{ background: var(--verde); color:#fff; border-style:solid; }
 
   #gatito{
     font-size: 4rem; text-align:center; cursor:pointer; user-select:none;
     transition: transform .2s; display:block; margin: 10px auto;
   }
   #gatito:active{ transform: scale(0.9); }
-  #gatitoMsg{ text-align:center; font-family:'Caveat', cursive; font-size:1.5rem; color:var(--verde); min-height:2rem; }
+  #gatitoMsg{ text-align:center; font-family:'Caveat', cursive; font-size:1.5rem; color:var(--rojo); min-height:2rem; }
 
   #siestaBtn{
     display:block; margin: 20px auto 0; padding:10px 22px; border:none;
-    background: var(--verde); color: var(--papel); border-radius: 25px;
+    background: var(--verde); color: #fff; border-radius: 25px;
     font-family:'Quicksand', sans-serif; font-weight:600; cursor:pointer;
   }
   body.siesta{ background: #1a1a1a; color: #e0e0e0; }
-  body.siesta section{ background:#2a2a2a; color:#e0e0e0; box-shadow: none; }
-  .zzz{ position:fixed; top:40%; left:50%; font-size:2rem; opacity:0; pointer-events:none; animation: flotar 3s ease-out forwards; }
+  body.siesta section{ background:#2a2a2a; color:#e0e0e0; box-shadow: none; border-color:#444; }
+  .zzz{ position:fixed; top:40%; left:50%; font-size:2rem; opacity:0; pointer-events:none; animation: flotar 3s ease-out forwards; z-index:10; }
   @keyframes flotar{ to{ transform: translateY(-120px); opacity:0; } 50%{ opacity:1; } }
 
   .carta{
@@ -130,23 +171,34 @@
   @keyframes aparecer{ from{ opacity:0; transform: translateY(10px); } to{ opacity:1; transform:none; } }
   #abrirCarta{
     display:inline-block; margin-top:10px; padding:10px 20px; border:none;
-    background: var(--marron); color: var(--papel); border-radius: 20px;
+    background: var(--rojo); color: #fff; border-radius: 20px;
     font-weight:600; cursor:pointer;
   }
-  footer{ text-align:center; padding: 40px 20px; font-family:'Caveat', cursive; color: var(--marron); font-size:1.2rem; }
+  footer{
+    text-align:center; padding: 40px 20px;
+    font-family:'Caveat', cursive; color: var(--rojo); font-size:1.2rem;
+  }
+  footer .regalos{ font-size: 1.8rem; margin-bottom: 8px; }
 </style>
 </head>
 <body>
 
+<div id="nieve" aria-hidden="true"></div>
+
 <header>
   <div class="cinta"></div>
-  <h1>Un pequeño rincón para Mp 🌿</h1>
+  <h1>Un pequeño rincón para Mp 🎄</h1>
   <p>Alguien preparó esto pensando en ti.</p>
+
   <button class="btn-navidad" id="irNavidad">
     🎄 Feliz Navidad, Mp ✨<br>
     <span style="font-size:.85em;">espero que la hayas pasado súper bien 💚</span>
     <small>toca aquí para abrir tu regalo ↓</small>
   </button>
+
+  <div class="luces" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
 </header>
 
 <main>
@@ -196,9 +248,29 @@
 
 </main>
 
-<footer>made with a little bit of affection ♡</footer>
+<footer>
+  <div class="regalos">🎁 🎄 ⭐ 🎁</div>
+  made with a little bit of affection ♡
+</footer>
 
 <script>
+  // Nieve
+  const nieve = document.getElementById('nieve');
+  const copos = ['❄','❅','❆','•','*'];
+  function crearCopo(){
+    const c = document.createElement('span');
+    c.className = 'copo';
+    c.textContent = copos[Math.floor(Math.random()*copos.length)];
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.fontSize = (8 + Math.random()*16) + 'px';
+    c.style.animationDuration = (6 + Math.random()*8) + 's';
+    c.style.animationDelay = Math.random()*5 + 's';
+    nieve.appendChild(c);
+    setTimeout(()=> c.remove(), 15000);
+  }
+  for(let i=0;i<40;i++) crearCopo();
+  setInterval(crearCopo, 400);
+
   const musica = [
     ['🎸','Rock (todo tipo)','“Sube el volumen, Mp.”'],
     ['🎤','Hip hop','“Para los días con energía.”'],
@@ -248,12 +320,12 @@
   render('nostalgia', nostalgia);
   render('comida', comida);
 
-  // Botón navideño: lleva a las secciones
+  // Botón navideño
   document.getElementById('irNavidad').addEventListener('click', ()=>{
     document.getElementById('inicio').scrollIntoView({ behavior: 'smooth' });
   });
 
-  // Gatito interactivo
+  // Gatito
   const gatito = document.getElementById('gatito');
   const gatitoMsg = document.getElementById('gatitoMsg');
   const frases = ['Mrrr… 🐾','Purrr 😽','Miau miau 💚','*se acurruca*','*ronronea*','Zzz… 😴'];
