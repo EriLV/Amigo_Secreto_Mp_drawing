@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorpresa 🎁</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #f8eee5;
+            font-family: Arial, sans-serif;
+            color: #68432e;
+            gap: 18px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            text-align: center;
+        }
+
+        .botones {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        button {
+            border: none;
+            padding: 16px 28px;
+            border-radius: 30px;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.3s;
+            color: white;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: scale(1.06);
+        }
+
+        /* 1. Chocolate */
+        .btn-chocolate {
+            background: #795139;
+        }
+        .btn-chocolate:hover {
+            background: #a47550;
+        }
+
+        /* 2. Rosa */
+        .btn-rosa {
+            background: #d98ca8;
+        }
+        .btn-rosa:hover {
+            background: #e8a8c0;
+        }
+
+        /* 3. Azul */
+        .btn-azul {
+            background: #4a7fb5;
+        }
+        .btn-azul:hover {
+            background: #6a9fd5;
+        }
+
+        /* 4. Verde */
+        .btn-verde {
+            background: #4e9a6a;
+        }
+        .btn-verde:hover {
+            background: #6ab885;
+        }
+
+        /* 5. Dorado */
+        .btn-dorado {
+            background: #c9a227;
+        }
+        .btn-dorado:hover {
+            background: #e0b93a;
+        }
+    </style>
+</head>
+<body>
+    <h1>Elige tu sorpresa 🎁</h1>
+
+    <div class="botones">
+        <button class="btn-chocolate" onclick="ir('chocolate.html')">
+            🍫 Sorpresa de chocolate
+        </button>
+
+        <button class="btn-rosa" onclick="ir('rosa.html')">
+            🌸 Sorpresa rosa
+        </button>
+
+        <button class="btn-azul" onclick="ir('azul.html')">
+            💙 Sorpresa azul
+        </button>
+
+        <button class="btn-verde" onclick="ir('verde.html')">
+            🌿 Sorpresa verde
+        </button>
+
+        <button class="btn-dorado" onclick="ir('dorado.html')">
+            ✨ Sorpresa dorada
+        </button>
+    </div>
+
+    <script>
+        // Cambia aquí las rutas si tus páginas tienen otros nombres
+        // o si quieres apuntar a URLs externas.
+        function ir(pagina) {
+            window.location.href = "./" + pagina;
+        }
+    </script>
+</body>
+</html>
