@@ -1,370 +1,259 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Un pequeño rincón para Mp 🌿</title>
-    <style>
-        * { box-sizing: border-box; }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            font-family: 'Georgia', serif;
-            background: #f4efe6;
-            color: #4a3f35;
-            overflow-x: hidden;
-            cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><text y='20' font-size='20'>🌿</text></svg>") 12 12, auto;
-        }
-
-        /* Fondo scrapbook con textura suave */
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            background:
-                radial-gradient(circle at 20% 20%, rgba(140, 160, 110, 0.15), transparent 40%),
-                radial-gradient(circle at 80% 70%, rgba(180, 150, 110, 0.12), transparent 45%),
-                repeating-linear-gradient(0deg, rgba(0,0,0,0.02) 0 2px, transparent 2px 4px);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .pagina {
-            position: relative;
-            z-index: 1;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 40px 20px 80px;
-        }
-
-        /* Cabecera tipo etiqueta */
-        .etiqueta {
-            display: inline-block;
-            background: #8a9a6b;
-            color: #f4efe6;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 12px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            font-family: Arial, sans-serif;
-            margin-bottom: 24px;
-        }
-
-        h1 {
-            font-size: clamp(32px, 6vw, 56px);
-            margin: 0 0 8px;
-            color: #5a4a3a;
-            line-height: 1.1;
-        }
-
-        h1 span {
-            color: #7a8a5a;
-        }
-
-        .subtitulo {
-            font-size: 18px;
-            color: #6b5d4f;
-            margin-bottom: 36px;
-            font-style: italic;
-        }
-
-        /* Tarjetas tipo recorte de diario */
-        .tarjeta {
-            background: #fffaf2;
-            border: 1px solid #e0d6c2;
-            border-radius: 6px;
-            padding: 24px;
-            margin-bottom: 28px;
-            box-shadow: 4px 4px 0 rgba(120, 100, 70, 0.12);
-            position: relative;
-            transform: rotate(-0.6deg);
-            transition: transform 0.3s ease;
-        }
-
-        .tarjeta:nth-child(even) {
-            transform: rotate(0.6deg);
-        }
-
-        .tarjeta:hover {
-            transform: rotate(0deg) scale(1.01);
-        }
-
-        /* Cinta adhesiva decorativa */
-        .tarjeta::before {
-            content: "";
-            position: absolute;
-            top: -10px;
-            left: 24px;
-            width: 70px;
-            height: 20px;
-            background: rgba(200, 180, 140, 0.55);
-            transform: rotate(-3deg);
-            border-radius: 2px;
-        }
-
-        .tarjeta h2 {
-            margin: 0 0 12px;
-            font-size: 22px;
-            color: #5a4a3a;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .tarjeta p {
-            margin: 0 0 12px;
-            line-height: 1.6;
-            color: #6b5d4f;
-        }
-
-        /* Botones tipo sticker */
-        .boton {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: #8a9a6b;
-            color: #fffaf2;
-            border: none;
-            padding: 12px 22px;
-            border-radius: 24px;
-            font-size: 15px;
-            font-family: Arial, sans-serif;
-            cursor: pointer;
-            transition: 0.25s;
-            box-shadow: 2px 2px 0 rgba(90, 74, 58, 0.25);
-            text-decoration: none;
-        }
-
-        .boton:hover {
-            background: #7a8a5a;
-            transform: translate(-1px, -1px);
-            box-shadow: 4px 4px 0 rgba(90, 74, 58, 0.25);
-        }
-
-        .boton:active {
-            transform: translate(1px, 1px);
-            box-shadow: 1px 1px 0 rgba(90, 74, 58, 0.25);
-        }
-
-        .boton.secundario {
-            background: #c9a227;
-        }
-
-        .boton.secundario:hover {
-            background: #b8921f;
-        }
-
-        /* Gatito interactivo */
-        .gatito {
-            font-size: 64px;
-            text-align: center;
-            cursor: pointer;
-            user-select: none;
-            transition: transform 0.15s;
-            display: inline-block;
-        }
-
-        .gatito:hover {
-            transform: scale(1.1) rotate(-3deg);
-        }
-
-        .gatito:active {
-            transform: scale(0.95);
-        }
-
-        .mensaje-gato {
-            text-align: center;
-            font-style: italic;
-            color: #7a8a5a;
-            min-height: 24px;
-            margin-top: 8px;
-            font-size: 15px;
-        }
-
-        /* Carta final oculta */
-        .carta-final {
-            display: none;
-            background: #fffaf2;
-            border: 2px dashed #8a9a6b;
-            border-radius: 8px;
-            padding: 28px;
-            margin-top: 24px;
-            text-align: center;
-            font-family: 'Georgia', serif;
-            color: #5a4a3a;
-            line-height: 1.7;
-        }
-
-        .carta-final.visible {
-            display: block;
-            animation: aparecer 0.6s ease;
-        }
-
-        @keyframes aparecer {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Pie de página */
-        .pie {
-            text-align: center;
-            font-size: 13px;
-            color: #9a8a7a;
-            margin-top: 40px;
-            font-family: Arial, sans-serif;
-        }
-
-        /* Partículas suaves de hojas */
-        .hoja {
-            position: fixed;
-            pointer-events: none;
-            font-size: 18px;
-            opacity: 0.6;
-            animation: caer 8s linear infinite;
-            z-index: 0;
-        }
-
-        @keyframes caer {
-            0% { transform: translateY(-40px) rotate(0deg); opacity: 0; }
-            10% { opacity: 0.6; }
-            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
-        }
-
-        /* Responsive */
-        @media (max-width: 600px) {
-            .tarjeta { padding: 18px; }
-            h1 { font-size: 32px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un pequeño rincón para Mp 🌿</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde: #7a8b5c;
+    --verde-claro: #a8b98a;
+    --beige: #f3ecd8;
+    --papel: #faf6e9;
+    --marron: #5c4a32;
+    --tinta: #3d3226;
+  }
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  body{
+    font-family: 'Quicksand', sans-serif;
+    background: var(--beige);
+    color: var(--tinta);
+    background-image: radial-gradient(circle at 20% 30%, #e8e0c8 1px, transparent 1px),
+                      radial-gradient(circle at 70% 60%, #e8e0c8 1px, transparent 1px);
+    background-size: 40px 40px;
+    overflow-x: hidden;
+  }
+  .cinta{
+    position: absolute; top:-10px; left:50%; transform: translateX(-50%) rotate(-2deg);
+    background: rgba(168,185,138,.55); width:120px; height:28px;
+    box-shadow: 0 2px 4px rgba(0,0,0,.1);
+  }
+  header{
+    text-align:center; padding: 70px 20px 40px; position: relative;
+  }
+  header h1{
+    font-family:'Caveat', cursive; font-size: clamp(2.5rem, 7vw, 4.5rem);
+    color: var(--verde); line-height:1;
+  }
+  header p{ margin-top:10px; font-size:1.05rem; color: var(--marron); }
+  .badge{
+    display:inline-block; margin-top:18px; padding:6px 14px;
+    background: var(--verde); color: var(--papel); border-radius: 20px;
+    font-size:.8rem; letter-spacing:1px;
+  }
+  main{ max-width: 900px; margin: 0 auto; padding: 20px; }
+  section{
+    background: var(--papel);
+    border-radius: 6px;
+    padding: 28px 24px;
+    margin: 26px 0;
+    position: relative;
+    box-shadow: 0 6px 18px rgba(92,74,50,.12);
+    transform: rotate(-0.4deg);
+  }
+  section:nth-child(even){ transform: rotate(0.5deg); }
+  section::before{
+    content:''; position:absolute; top:-9px; left:30px;
+    width:70px; height:18px; background: rgba(168,185,138,.5);
+    transform: rotate(-3deg);
+  }
+  h2{
+    font-family:'Caveat', cursive; font-size: 2rem; color: var(--verde);
+    margin-bottom: 8px;
+  }
+  .nota{ font-family:'Caveat', cursive; font-size:1.35rem; color: var(--marron); line-height:1.4; }
+  .grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:14px; margin-top:16px; }
+  .card{
+    background:#fff; border-radius:6px; padding:14px; cursor:pointer;
+    border:1.5px dashed var(--verde-claro); transition:.25s;
+    text-align:center; font-size:.95rem;
+  }
+  .card:hover{ transform: translateY(-3px) rotate(-1deg); background: #f4f8ec; }
+  .card .emoji{ font-size:1.6rem; display:block; margin-bottom:6px; }
+  .card.revelado{ background: var(--verde-claro); color:#fff; border-style:solid; }
+  /* Gatito */
+  #gatito{
+    font-size: 4rem; text-align:center; cursor:pointer; user-select:none;
+    transition: transform .2s; display:block; margin: 10px auto;
+  }
+  #gatito:active{ transform: scale(0.9); }
+  #gatitoMsg{ text-align:center; font-family:'Caveat', cursive; font-size:1.5rem; color:var(--verde); min-height:2rem; }
+  /* Botón siesta */
+  #siestaBtn{
+    display:block; margin: 20px auto 0; padding:10px 22px; border:none;
+    background: var(--verde); color: var(--papel); border-radius: 25px;
+    font-family:'Quicksand', sans-serif; font-weight:600; cursor:pointer;
+  }
+  body.siesta{ background: #1a1a1a; color: #e0e0e0; transition: .6s; }
+  body.siesta section{ background:#2a2a2a; color:#e0e0e0; box-shadow: none; }
+  .zzz{ position:fixed; top:40%; left:50%; font-size:2rem; opacity:0; pointer-events:none; animation: flotar 3s ease-out forwards; }
+  @keyframes flotar{ to{ transform: translateY(-120px); opacity:0; } 50%{ opacity:1; } }
+  /* Carta final */
+  .carta{
+    background: #fff; border:1px solid #e0d8c0; border-radius:6px;
+    padding: 20px; font-family:'Caveat', cursive; font-size:1.3rem;
+    line-height:1.6; display:none;
+  }
+  .carta.abierta{ display:block; animation: aparecer .5s ease; }
+  @keyframes aparecer{ from{ opacity:0; transform: translateY(10px); } to{ opacity:1; transform:none; } }
+  #abrirCarta{
+    display:inline-block; margin-top:10px; padding:10px 20px; border:none;
+    background: var(--marron); color: var(--papel); border-radius: 20px;
+    font-weight:600; cursor:pointer;
+  }
+  footer{ text-align:center; padding: 40px 20px; font-family:'Caveat', cursive; color: var(--marron); font-size:1.2rem; }
+</style>
 </head>
 <body>
-    <div class="pagina">
-        <span class="etiqueta">a little surprise · 001</span>
 
-        <h1>Hey, <span>Mp</span> 🌿</h1>
-        <p class="subtitulo">
-            Este pequeño rincón es para ti. Un lugar con algunas cositas que podrían gustarte,
-            pequeños detalles y una sorpresa que alguien preparó especialmente para ti.
-        </p>
+<header>
+  <div class="cinta"></div>
+  <h1>Un pequeño rincón para Mp 🌿</h1>
+  <p>Alguien preparó esto pensando en ti.</p>
+  <span class="badge">SORPRESA · 001</span>
+</header>
 
-        <!-- Tarjeta 1: Gatito -->
-        <div class="tarjeta">
-            <h2>🐈 Un compañero para el camino</h2>
-            <p>Hay un gatito que te está esperando. Tócalo, acarícialo, y a lo mejor te dice algo.</p>
-            <div style="text-align:center;">
-                <div class="gatito" id="gatito">🐱</div>
-                <div class="mensaje-gato" id="mensajeGato">tócalo ♡</div>
-            </div>
-        </div>
+<main>
 
-        <!-- Tarjeta 2: Soundtrack -->
-        <div class="tarjeta">
-            <h2>🎸 Soundtrack</h2>
-            <p>
-                Rock, hip hop, jazz, R&B… ELO, Van Halen. Aquí hay un rincón para escuchar
-                algo mientras exploras el resto.
-            </p>
-            <button class="boton" onclick="reproducirMusica()">▶ Reproducir mi vibra</button>
-        </div>
+  <!-- 1. Bienvenida -->
+  <section>
+    <h2>Hey, Mp ✿</h2>
+    <p class="nota">Esto no es un PDF aburrido ni un mensaje que se pierde en una carpeta.<br>Es un lugar pequeño, hecho a mano, con algunas cositas que quizá te saquen una sonrisa. Tómate tu tiempo, hay secretos escondidos.</p>
+  </section>
 
-        <!-- Tarjeta 3: Nostalgia -->
-        <div class="tarjeta">
-            <h2>🥷 Nostalgia</h2>
-            <p>
-                Ninjago, Kipo, Guardianes de la Galaxia. Bully, GTA, RDR, COD, Rayman, TWD,
-                Assassin's Creed… hay mucho por recordar.
-            </p>
-            <button class="boton secundario" onclick="mostrarMensajeNostalgia()">✨ Abrir recuerdo</button>
-            <p id="mensajeNostalgia" style="margin-top:12px; display:none; font-style:italic;"></p>
-        </div>
+  <!-- 2. Soundtrack -->
+  <section>
+    <h2>🎸 Soundtrack</h2>
+    <p class="nota">Tus bandas y tus ritmos. Toca cada cassette para ver qué sale.</p>
+    <div class="grid" id="musica"></div>
+  </section>
 
-        <!-- Tarjeta 4: Antojitos -->
-        <div class="tarjeta">
-            <h2>🍫 Antojitos</h2>
-            <p>
-                Ajiaco, lasaña, chocolate negro y gomitas. Prioridades correctas, sinceramente.
-            </p>
-        </div>
+  <!-- 3. Nostalgia -->
+  <section>
+    <h2>🥷 Nostalgia</h2>
+    <p class="nota">Ninjago, Kipo, Guardianes… y esos juegos que se quedaron contigo.</p>
+    <div class="grid" id="nostalgia"></div>
+  </section>
 
-        <!-- Tarjeta 5: Sorpresa final -->
-        <div class="tarjeta" style="text-align:center;">
-            <h2>💌 La sorpresa</h2>
-            <p>Cuando estés lista, abre esto. No hay prisa.</p>
-            <button class="boton" onclick="abrirCarta()">Abrir mi regalo ✿</button>
+  <!-- 4. Gatito -->
+  <section>
+    <h2>🐈 Compañía</h2>
+    <p class="nota">Este gatito también es parte del regalo. Acarícialo (toca varias veces).</p>
+    <span id="gatito" title="acaríciame">🐱</span>
+    <p id="gatitoMsg">…</p>
+    <button id="siestaBtn">😴 Modo siesta</button>
+  </section>
 
-            <div class="carta-final" id="cartaFinal">
-                <p><strong>Para Mp 💚</strong></p>
-                <p>
-                    Gracias por ser quien eres: por las risas, por los gustos variados,
-                    por Ninjago y por dormir y comer como prioridades.
-                </p>
-                <p>
-                    Este pequeño rincón fue hecho pensando en ti, con cariño y un poquito
-                    de caos. Espero que te saque una sonrisa.
-                </p>
-                <p style="margin-top:18px;">— alguien que te aprecia ♡</p>
-            </div>
-        </div>
+  <!-- 5. Antojitos -->
+  <section>
+    <h2>🍫 Antojitos</h2>
+    <p class="nota">Porque dormir y comer son prioridades correctas.</p>
+    <div class="grid" id="comida"></div>
+  </section>
 
-        <p class="pie">made with a little bit of affection ♡</p>
+  <!-- 6. Sorpresa -->
+  <section>
+    <h2>💌 Sorpresa</h2>
+    <p class="nota">Y al final… una carta.</p>
+    <button id="abrirCarta">Abrir carta ✿</button>
+    <div class="carta" id="carta">
+      <p>Querida Mp:</p>
+      <p>Ojalá este pequeño rincón te recuerde que alguien te pensó con cariño: en tus canciones, en tus series de infancia, en tus juegos, en tus antojitos y hasta en los gatos.</p>
+      <p>Que este año traiga más siestas buenas, más comida rica, más rock, más Ninjago y menos días aburridos. 💚</p>
+      <p style="text-align:right">— con cariño, alguien que te aprecia ♡</p>
     </div>
+  </section>
 
-    <script>
-        // 🐱 Gatito interactivo
-        const gatito = document.getElementById("gatito");
-        const mensajeGato = document.getElementById("mensajeGato");
-        const frasesGato = [
-            "miau ♡",
-            "¿dormimos? 😴",
-            "tengo hambre 🍫",
-            "te estaba esperando",
-            "acaricíame otra vez",
-            "Ninjago es cine 🥷",
-            "no olvides comer algo rico",
-            "miau miau (traducción: eres genial)"
-        ];
-        let indiceGato = 0;
+</main>
 
-        gatito.addEventListener("click", () => {
-            mensajeGato.textContent = frasesGato[indiceGato];
-            indiceGato = (indiceGato + 1) % frasesGato.length;
-            gatito.style.transform = "scale(1.2) rotate(-6deg)";
-            setTimeout(() => {
-                gatito.style.transform = "";
-            }, 200);
-        });
+<footer>made with a little bit of affection ♡</footer>
 
-        // 🎸 Música (sin archivo externo: solo un mensaje simbólico)
-        function reproducirMusica() {
-            alert("🎶 Aquí iría tu canción favorita. Pon ELO o Van Halen y sigue explorando ♡");
+<script>
+  // Datos extraídos de la presentación
+  const musica = [
+    ['🎸','Rock (todo tipo)','“Sube el volumen, Mp.”'],
+    ['🎤','Hip hop','“Para los días con energía.”'],
+    ['🎷','Jazz','“Para desconectar.”'],
+    ['🎧','R&B','“Suave.”'],
+    ['✨','Electric Light Orchestra','“Un clásico que no falla.”'],
+    ['⚡','Van Halen','“Riff y listo.”']
+  ];
+  const nostalgia = [
+    ['🥷','Ninjago','“Tu infancia entera. MUY importante.”'],
+    ['🦊','Kipo','“Aventura y buena vibra.”'],
+    ['🚀','Guardianes de la Galaxia','“Mixtape espacial.”'],
+    ['🏫','Bully','“El colegio, pero divertido.”'],
+    ['🚗','GTA','“Caos controlado.”'],
+    ['🤠','RDR','“Vaqueros y nostalgia.”'],
+    ['🎖️','COD','“Acción.”'],
+    ['🏃','Rayman','“Plataformas.”'],
+    ['🧟','The Walking Dead','“Decisiones difíciles.”'],
+    ['🗡️','Assassin's Creed','“Historia y sigilo.”']
+  ];
+  const comida = [
+    ['🍲','Ajiaco','“Sí, por favor.”'],
+    ['🍝','Lasaña','“Porción doble.”'],
+    ['🍫','Chocolate negro','“El dulce favorito.”'],
+    ['🍬','Gomitas','“Siempre.”']
+  ];
+
+  function render(id, datos){
+    const cont = document.getElementById(id);
+    datos.forEach(([emoji, nombre, msg])=>{
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.innerHTML = `<span class="emoji">${emoji}</span>${nombre}`;
+      div.addEventListener('click', ()=>{
+        if(div.classList.contains('revelado')){
+          div.classList.remove('revelado');
+          div.innerHTML = `<span class="emoji">${emoji}</span>${nombre}`;
+        } else {
+          div.classList.add('revelado');
+          div.innerHTML = `<span class="emoji">${emoji}</span>${msg}`;
         }
+      });
+      cont.appendChild(div);
+    });
+  }
+  render('musica', musica);
+  render('nostalgia', nostalgia);
+  render('comida', comida);
 
-        // 🥷 Nostalgia
-        function mostrarMensajeNostalgia() {
-            const el = document.getElementById("mensajeNostalgia");
-            el.textContent = "«Lo que sea que estés recordando, seguro fue bueno.» 🥷✨";
-            el.style.display = "block";
-        }
+  // Gatito interactivo
+  const gatito = document.getElementById('gatito');
+  const gatitoMsg = document.getElementById('gatitoMsg');
+  const frases = ['Mrrr… 🐾','Purrr 😽','Miau miau 💚','*se acurruca*','*ronronea*','Zzz… 😴'];
+  let toques = 0;
+  gatito.addEventListener('click', ()=>{
+    toques++;
+    gatitoMsg.textContent = frases[toques % frases.length];
+    gatito.style.transform = 'scale(1.2)';
+    setTimeout(()=> gatito.style.transform = 'scale(1)', 180);
+    if(toques === 7){ gatitoMsg.textContent = '¡Ya me acariciaron mucho! Gracias, Mp 🐱💚'; }
+  });
 
-        // 💌 Carta final
-        function abrirCarta() {
-            const carta = document.getElementById("cartaFinal");
-            carta.classList.toggle("visible");
-        }
+  // Modo siesta
+  document.getElementById('siestaBtn').addEventListener('click', ()=>{
+    document.body.classList.toggle('siesta');
+    if(document.body.classList.contains('siesta')){
+      for(let i=0;i<5;i++){
+        const z = document.createElement('span');
+        z.className = 'zzz';
+        z.textContent = '💤';
+        z.style.left = (40 + Math.random()*20) + '%';
+        z.style.top = (40 + Math.random()*20) + '%';
+        z.style.animationDelay = (i*0.2)+'s';
+        document.body.appendChild(z);
+        setTimeout(()=> z.remove(), 3000);
+      }
+    }
+  });
 
-        // 🌿 Hojas cayendo suavemente
-        const hojas = ["🌿", "🍃", "✨", "🌱"];
-        for (let i = 0; i < 8; i++) {
-            const hoja = document.createElement("div");
-            hoja.classList.add("hoja");
-            hoja.textContent = hojas[Math.floor(Math.random() * hojas.length)];
-            hoja.style.left = Math.random() * 100 + "vw";
-            hoja.style.animationDelay = Math.random() * 8 + "s";
-            hoja.style.animationDuration = (6 + Math.random() * 6) + "s";
-            document.body.appendChild(hoja);
-        }
-    </script>
+  // Carta
+  document.getElementById('abrirCarta').addEventListener('click', ()=>{
+    document.getElementById('carta').classList.toggle('abierta');
+  });
+</script>
 </body>
 </html>
