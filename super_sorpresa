@@ -20,7 +20,7 @@
 
     h1 {
       font-size: 3rem;
-      margin-bottom: 0.5rem;
+      margin-bottom: 1rem;
       animation: pulse 1.5s infinite;
     }
 
@@ -29,22 +29,22 @@
       50% { transform: scale(1.08); }
     }
 
+    iframe {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    }
+
     .sub {
       font-size: 1.4rem;
       color: #ffcc00;
-      margin-bottom: 2rem;
+      margin-top: 1.5rem;   /* separación debajo del video */
       opacity: 0;
       animation: fadeIn 2s ease 2s forwards;
     }
 
     @keyframes fadeIn {
       to { opacity: 1; }
-    }
-
-    iframe {
-      border: none;
-      border-radius: 12px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
     }
 
     canvas {
@@ -59,7 +59,6 @@
 <body>
 
   <h1>🎄 Feliz Navidad 🎄</h1>
-  <p class="sub">Ups... esa no era la canción 😅</p>
 
   <!-- Video de YouTube -->
   <iframe width="560" height="315"
@@ -68,6 +67,9 @@
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
     allowfullscreen>
   </iframe>
+
+  <!-- Texto DEBAJO del video -->
+  <p class="sub">Ups... esa no era la canción 😅</p>
 
   <canvas id="confetti"></canvas>
 
