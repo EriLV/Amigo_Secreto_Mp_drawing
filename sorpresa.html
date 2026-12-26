@@ -41,6 +41,32 @@
     to{ transform: translateY(115vh) rotate(300deg); opacity: 0; }
   }
 
+  /* Fondo de emojis agarrables */
+  #fondoEmojis{
+    position: fixed; inset: 0; z-index: 1; overflow: hidden;
+    pointer-events: none;
+  }
+  .emojiFlotante{
+    position: absolute; top: -60px;
+    font-size: 28px;
+    user-select: none;
+    will-change: transform;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,.12));
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: none;
+  }
+  .emojiFlotante.agarrado{
+    cursor: grabbing;
+    z-index: 60;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,.25));
+  }
+  .emojiFlotante.enGrupo{
+    outline: 2px dashed rgba(184,59,59,.35);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
   main{
     max-width: 920px; margin: 0 auto; padding: 40px 20px 20px;
     position: relative; z-index: 10;
@@ -92,16 +118,238 @@
   }
   #abrirCarta:hover{ background: var(--rojo-hover); }
 
+  /* ===== BOTÓN CARGANDO FIJO EN LA ESQUINA IZQUIERDA ===== */
+  .cargando-widget{
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    max-width: 280px;
+  }
+  #cargandoBtn{
+    display: inline-block;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 20px;
+    background: var(--verde-bosque);
+    color: #fff;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: .9rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+    transition: transform .15s ease, background .2s ease;
+  }
+  #cargandoBtn:hover{
+    transform: scale(1.08);
+    background: var(--verde-medio);
+  }
+
+  .barraProgreso{
+    width: 240px;
+    height: 16px;
+    background: #e8dfc8;
+    border-radius: 20px;
+    overflow: hidden;
+    display: none;
+    border: 1px solid #d6cbae;
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+  }
+  .barraProgreso.visible{ display: block; }
+  .barraProgreso .relleno{
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--verde-medio), var(--dorado));
+    border-radius: 20px;
+    transition: width .2s linear;
+  }
+  #cargandoMensaje{
+    font-family:'Caveat', cursive;
+    font-size: 1.35rem;
+    color: var(--rojo);
+    margin-top: 2px;
+    min-height: 1.6rem;
+    display: none;
+    text-shadow: 0 2px 6px rgba(255,255,255,.8);
+  }
+  #cargandoMensaje.visible{ display: block; animation: aparecer .4s ease; }
+
+  #cargandoImagen{
+    display: none;
+    max-width: 200px;
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.25);
+  }
+  #cargandoImagen.visible{ display: block; animation: aparecer .4s ease; }
+
+  /* ===== BOTÓN QUE ABRE LA VENTANA DE CONFIRMACIÓN ===== */
+  #abrirConfirmacion{
+    display: inline-block;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 20px;
+    background: #5b4b8a;
+    color: #fff;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: .9rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+    transition: transform .15s ease, background .2s ease;
+  }
+  #abrirConfirmacion:hover{
+    transform: scale(1.08);
+    background: #6f5da3;
+  }
+
+  /* ===== VENTANA FLOTANTE CONFIRMACIÓN INFINITA ===== */
+  .ventana-confirmacion{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    z-index: 300;
+    background: var(--papel);
+    border: 2px solid var(--verde-bosque);
+    border-radius: 18px;
+    padding: 28px 26px;
+    box-shadow: 0 16px 48px rgba(0,0,0,.35);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    max-width: 320px;
+    width: calc(100% - 40px);
+    opacity: 0;
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  .ventana-confirmacion.visible{
+    display: flex;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .ventana-confirmacion h3{
+    font-family:'Caveat', cursive;
+    font-size: 1.8rem;
+    color: var(--verde-bosque);
+    text-align: center;
+    line-height: 1.1;
+  }
+  .ventana-confirmacion p{
+    font-family:'Caveat', cursive;
+    font-size: 1.2rem;
+    color: #4a6b57;
+    text-align: center;
+    line-height: 1.3;
+  }
+  #seguroBtn{
+    display: inline-block;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 20px;
+    background: #5b4b8a;
+    color: #fff;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+    transition: transform .15s ease, background .2s ease;
+  }
+  #seguroBtn:hover{
+    transform: scale(1.08);
+    background: #6f5da3;
+  }
+
   footer{
     text-align:center; padding: 36px 20px 50px;
     font-family:'Caveat', cursive; color: #4a6b57; font-size:1.25rem;
+    position: relative; z-index: 10;
   }
   footer .regalos{ font-size: 1.7rem; margin-bottom: 6px; letter-spacing: 6px; }
+
+  /* ===== BOTÓN ¡SALIR! QUE SE MULTIPLICA ===== */
+  .btn-salir{
+    position: fixed;
+    z-index: 200;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 20px;
+    background: #b83b3b;
+    color: #fff;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: .9rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+    transition: transform .15s ease, background .2s ease;
+    user-select: none;
+  }
+  .btn-salir:hover{
+    transform: scale(1.08);
+  }
+
+  /* ===== BOTÓN SIGUIENTE PÁGINA (debajo de ¡Salir!) ===== */
+  #btnSiguiente{
+    position: fixed;
+    top: 60px;
+    right: 16px;
+    z-index: 200;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 20px;
+    background: var(--verde-bosque);
+    color: #fff;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: .9rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+    transition: transform .15s ease, background .2s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+  #btnSiguiente:hover{
+    transform: scale(1.08);
+    background: var(--verde-medio);
+  }
 </style>
 </head>
 <body>
 
 <div id="nieve" aria-hidden="true"></div>
+<div id="fondoEmojis" aria-hidden="true"></div>
+
+<!-- Widget fijo en la esquina superior izquierda -->
+<div class="cargando-widget">
+  <button id="cargandoBtn">Cargando...</button>
+  <div class="barraProgreso" id="barraProgreso">
+    <div class="relleno" id="relleno"></div>
+  </div>
+  <p id="cargandoMensaje"></p>
+  <img id="cargandoImagen" alt="así te quería agarrar" src="https://i.pinimg.com/736x/6b/b7/ac/6bb7ac67cef4fcb550615bc55524cfef.jpg">
+
+  <!-- Botón para abrir la ventana de confirmación -->
+  <button id="abrirConfirmacion">¿Seguro?</button>
+</div>
+
+<!-- Ventana flotante de confirmación infinita (sin botón de cerrar) -->
+<div class="ventana-confirmacion" id="ventanaConfirmacion">
+  <h3>Confirmación</h3>
+  <p>¿De verdad quieres hacer esto?</p>
+  <button id="seguroBtn">¿Seguro?</button>
+</div>
+
+<!-- Botón ¡Salir! en la esquina superior derecha -->
+<button class="btn-salir" id="btnSalir" style="top: 16px; right: 16px;">¡Salir!</button>
+
+<!-- Botón Siguiente página debajo del de salir -->
+<button id="btnSiguiente">Siguiente página →</button>
 
 <main>
 
@@ -117,9 +365,12 @@ Que nunca te falten la buena música, buenos juegos, comida deliciosa y motivos 
     <button id="abrirCarta">Abrir carta ✿</button>
     <div class="carta" id="carta">
       <p>Querida Mp:</p>
-      <p>Ojalá este pequeño rincón te recuerde que alguien te pensó con cariño: en tus canciones, en tus series de infancia, en tus juegos, en tus antojitos y hasta en los gatos.</p>
-      <p>Que este año traiga más siestas buenas, más comida rica, más rock, más Ninjago y menos días aburridos. 💚</p>
-      <p style="text-align:right">— con cariño, alguien que te aprecia ♡</p>
+      <p>No sabía muy bien qué regalarte, así que terminé haciendo este pequeño rincón con algunas de las cosas que mencionaste. Quizá no sea el regalo más extraordinario del mundo, pero está hecho con mucho cariño y con la intención de sacarte una sonrisa.</p>
+      <p>Espero que encuentres por aquí algún detalle que te guste, algo que te haga recordar buenos momentos o simplemente una tontería que te dé risa.</p>
+      <p>Y, ya que estamos, te deseo muchas cosas bonitas: canciones que nunca te canses de escuchar, nuevas aventuras, buenos recuerdos, comida deliciosa y, por supuesto, siestas de calidad excepcional. Que nunca te falten motivos para sonreír ni chocolate para los días difíciles.</p>
+      <p>Sigue disfrutando de las pequeñas cosas, de tus historias favoritas y de todo aquello que te hace ser tú.</p>
+      <p>Gracias por pasar por este pequeño rincón. Espero que te haya gustado tanto como a mí prepararlo.</p>
+      <p style="text-align:right">Con mucho cariño,<br>Berry</p>
     </div>
   </section>
 
@@ -152,6 +403,304 @@ Que nunca te falten la buena música, buenos juegos, comida deliciosa y motivos 
   document.getElementById('abrirCarta').addEventListener('click', ()=>{
     document.getElementById('carta').classList.toggle('abierta');
   });
+
+  // ===== BOTÓN CARGANDO... =====
+  const cargandoBtn = document.getElementById('cargandoBtn');
+  const barraProgreso = document.getElementById('barraProgreso');
+  const relleno = document.getElementById('relleno');
+  const cargandoMensaje = document.getElementById('cargandoMensaje');
+  const cargandoImagen = document.getElementById('cargandoImagen');
+  let cargandoActivo = false;
+
+  cargandoBtn.addEventListener('click', ()=>{
+    if(cargandoActivo) return;
+    cargandoActivo = true;
+    cargandoBtn.disabled = true;
+    cargandoBtn.textContent = 'Cargando...';
+    cargandoMensaje.classList.remove('visible');
+    cargandoMensaje.textContent = '';
+    cargandoImagen.classList.remove('visible');
+    barraProgreso.classList.add('visible');
+    relleno.style.width = '0%';
+
+    let progreso = 0;
+    const intervalo = setInterval(()=>{
+      if(progreso < 70){
+        progreso += Math.random() * 8;
+      } else if(progreso < 90){
+        progreso += Math.random() * 2;
+      } else {
+        progreso += Math.random() * 0.4;
+      }
+      if(progreso > 99.5) progreso = 99.5;
+      relleno.style.width = progreso + '%';
+
+      if(progreso >= 99 && !cargandoMensaje.classList.contains('visible')){
+        clearInterval(intervalo);
+        setTimeout(()=>{
+          cargandoMensaje.textContent = 'así te quería agarrar';
+          cargandoMensaje.classList.add('visible');
+          cargandoImagen.classList.add('visible');
+          cargandoBtn.disabled = false;
+          cargandoBtn.textContent = 'Cargando...';
+          cargandoActivo = false;
+        }, 900);
+      }
+    }, 120);
+  });
+
+  // ===== VENTANA FLOTANTE CONFIRMACIÓN INFINITA (SIN CERRAR) =====
+  const ventanaConfirmacion = document.getElementById('ventanaConfirmacion');
+  const abrirConfirmacion = document.getElementById('abrirConfirmacion');
+  const seguroBtn = document.getElementById('seguroBtn');
+  const mensajesSeguro = [
+    '¿Seguro?',
+    '¿Seguro seguro?',
+    '¿Y si no?',
+    '¿Y si sí?',
+    'Bueno, vale, no hago nada'
+  ];
+  let indiceSeguro = 0;
+
+  abrirConfirmacion.addEventListener('click', ()=>{
+    ventanaConfirmacion.classList.add('visible');
+  });
+
+  seguroBtn.addEventListener('click', ()=>{
+    indiceSeguro++;
+    if(indiceSeguro < mensajesSeguro.length){
+      seguroBtn.textContent = mensajesSeguro[indiceSeguro];
+    } else {
+      indiceSeguro = 0;
+      seguroBtn.textContent = mensajesSeguro[indiceSeguro];
+    }
+  });
+
+  // ===== BOTÓN ¡SALIR! QUE SE MULTIPLICA 500 VECES =====
+  const coloresSalir = ['#b83b3b','#e6c86e','#2e6b4e','#5b4b8a','#d97706','#0e7490','#be185d'];
+  let contadorSalir = 0;
+
+  function configurarBotonSalir(btn){
+    btn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      contadorSalir++;
+
+      btn.style.background = coloresSalir[contadorSalir % coloresSalir.length];
+
+      const ancho = window.innerWidth;
+      const alto = window.innerHeight;
+      for(let i = 0; i < 500; i++){
+        const clon = btn.cloneNode(true);
+        const x = Math.random() * (ancho - 110);
+        const y = Math.random() * (alto - 50);
+        clon.style.left = x + 'px';
+        clon.style.top = y + 'px';
+        clon.style.right = 'auto';
+        clon.style.background = coloresSalir[(contadorSalir + i) % coloresSalir.length];
+        document.body.appendChild(clon);
+        configurarBotonSalir(clon);
+      }
+    });
+  }
+
+  const btnSalirOriginal = document.getElementById('btnSalir');
+  configurarBotonSalir(btnSalirOriginal);
+
+  // ===== BOTÓN SIGUIENTE PÁGINA =====
+  document.getElementById('btnSiguiente').addEventListener('click', ()=>{
+    window.location.href = 'super_sorpresa.html';
+  });
+
+  // ===== EMOJIS AGARRABLES (INDIVIDUALES Y EN GRUPO) =====
+  const contenedorEmojis = document.getElementById('fondoEmojis');
+  const emojisFondo = ['🌿','🐈','🕹️','🎮','🍫','🍬','🦐'];
+  const particulas = [];
+  const mouse = { x: -9999, y: -9999 };
+
+  document.addEventListener('mousemove', (e)=>{
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+  document.addEventListener('mouseleave', ()=>{
+    mouse.x = -9999;
+    mouse.y = -9999;
+  });
+
+  function crearEmojiFondo(){
+    const el = document.createElement('span');
+    el.className = 'emojiFlotante';
+    el.textContent = emojisFondo[Math.floor(Math.random()*emojisFondo.length)];
+    const x = Math.random() * (window.innerWidth - 60);
+    const y = -60;
+    const vy = 0.6 + Math.random() * 1.2;
+    const vx = (Math.random() - 0.5) * 0.6;
+    const tamaño = 22 + Math.random() * 20;
+    el.style.fontSize = tamaño + 'px';
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    contenedorEmojis.appendChild(el);
+
+    const p = {
+      el, x, y, vx, vy,
+      tamaño,
+      rot: Math.random() * 360,
+      vr: (Math.random() - 0.5) * 2,
+      agarrado: false,
+      enFondo: false,
+      offsetX: 0,
+      offsetY: 0,
+      grupo: null
+    };
+
+    el.addEventListener('pointerdown', (e)=>{
+      e.preventDefault();
+      e.stopPropagation();
+
+      const grupo = buscarGrupo(p);
+      if(grupo && grupo.length > 1){
+        grupo.forEach(miembro =>{
+          miembro.agarrado = true;
+          miembro.enFondo = false;
+          miembro.vx = 0;
+          miembro.vy = 0;
+          miembro.el.classList.add('agarrado');
+          const rect = miembro.el.getBoundingClientRect();
+          miembro.offsetX = e.clientX - rect.left;
+          miembro.offsetY = e.clientY - rect.top;
+        });
+        grupoActivo = grupo;
+      } else {
+        p.agarrado = true;
+        p.enFondo = false;
+        p.vx = 0;
+        p.vy = 0;
+        p.el.classList.add('agarrado');
+        const rect = el.getBoundingClientRect();
+        p.offsetX = e.clientX - rect.left;
+        p.offsetY = e.clientY - rect.top;
+        grupoActivo = [p];
+      }
+      el.setPointerCapture(e.pointerId);
+    });
+
+    el.addEventListener('pointermove', (e)=>{
+      if(!grupoActivo || !grupoActivo.includes(p)) return;
+      grupoActivo.forEach(miembro =>{
+        miembro.x = e.clientX - miembro.offsetX;
+        miembro.y = e.clientY - miembro.offsetY;
+      });
+    });
+
+    el.addEventListener('pointerup', (e)=>{
+      if(!grupoActivo) return;
+      grupoActivo.forEach(miembro =>{
+        miembro.agarrado = false;
+        miembro.el.classList.remove('agarrado');
+        miembro.vy = 1.5;
+        miembro.vx = (Math.random() - 0.5) * 1.5;
+      });
+      grupoActivo = null;
+    });
+
+    el.addEventListener('pointercancel', ()=>{
+      if(!grupoActivo) return;
+      grupoActivo.forEach(miembro =>{
+        miembro.agarrado = false;
+        miembro.el.classList.remove('agarrado');
+      });
+      grupoActivo = null;
+    });
+
+    particulas.push(p);
+  }
+
+  let grupoActivo = null;
+
+  function buscarGrupo(p){
+    const grupo = [p];
+    const radio = 70;
+    for(const otro of particulas){
+      if(otro === p) continue;
+      const dx = otro.x - p.x;
+      const dy = otro.y - p.y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if(dist < radio){
+        grupo.push(otro);
+      }
+    }
+    return grupo;
+  }
+
+  for(let i=0;i<28;i++) crearEmojiFondo();
+  setInterval(crearEmojiFondo, 350);
+
+  function animarEmojis(){
+    const fondo = window.innerHeight;
+
+    for(let i = particulas.length - 1; i >= 0; i--){
+      const p = particulas[i];
+
+      if(p.agarrado){
+        p.el.style.transform = `translate(${p.x - parseFloat(p.el.style.left)}px, ${p.y - parseFloat(p.el.style.top)}px) rotate(${p.rot}deg)`;
+        continue;
+      }
+
+      p.y += p.vy;
+      p.x += p.vx;
+      p.rot += p.vr;
+
+      const dx = p.x + p.tamaño/2 - mouse.x;
+      const dy = p.y + p.tamaño/2 - mouse.y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if(dist < 80 && !p.enFondo){
+        const fuerza = (80 - dist) / 80;
+        p.vx += (dx / (dist || 1)) * fuerza * 0.8;
+        p.vy += (dy / (dist || 1)) * fuerza * 0.8 - 0.3;
+      }
+
+      p.vx *= 0.99;
+      p.vy = Math.min(p.vy + 0.02, 4);
+
+      if(p.x < -40) p.x = -40;
+      if(p.x > window.innerWidth - 20) p.x = window.innerWidth - 20;
+
+      const limiteFondo = fondo - p.tamaño - 4;
+      if(p.y >= limiteFondo){
+        p.y = limiteFondo;
+        p.vy = 0;
+        p.vx *= 0.8;
+        p.vr *= 0.8;
+        p.enFondo = true;
+        if(Math.abs(p.vx) < 0.05) p.vx = 0;
+      } else {
+        p.enFondo = false;
+      }
+
+      const grupo = buscarGrupo(p);
+      if(grupo.length > 1){
+        p.el.classList.add('enGrupo');
+      } else {
+        p.el.classList.remove('enGrupo');
+      }
+
+      p.el.style.transform = `translate(${p.x - parseFloat(p.el.style.left)}px, ${p.y - parseFloat(p.el.style.top)}px) rotate(${p.rot}deg)`;
+    }
+    requestAnimationFrame(animarEmojis);
+  }
+  animarEmojis();
+
+  setInterval(()=>{
+    const quietos = particulas.filter(p=> p.enFondo).length;
+    if(quietos > 40){
+      for(let i=0; i<particulas.length && quietos > 35; i++){
+        if(particulas[i].enFondo){
+          particulas[i].el.remove();
+          particulas.splice(i,1);
+          i--;
+        }
+      }
+    }
+  }, 3000);
 </script>
 </body>
 </html>
