@@ -2,26 +2,31 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Super Sorpresa 🎄</title>
   <style>
+    *{ box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      margin: 0;
-      height: 100vh;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: #0b1a2b;
+      background: radial-gradient(circle at 50% 20%, #16324d 0%, #0b1a2b 60%, #060f18 100%);
       color: #fff;
       font-family: 'Segoe UI', sans-serif;
       overflow: hidden;
       text-align: center;
+      padding: 20px;
+      gap: 18px;
     }
 
     h1 {
-      font-size: 3rem;
-      margin-bottom: 1rem;
+      font-size: clamp(2rem, 7vw, 3.4rem);
+      margin-bottom: .2rem;
       animation: pulse 1.5s infinite;
+      text-shadow: 0 0 18px rgba(255,204,0,.45);
     }
 
     @keyframes pulse {
@@ -29,18 +34,30 @@
       50% { transform: scale(1.08); }
     }
 
+    .video-wrapper{
+      width: min(92vw, 620px);
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 34px rgba(0,0,0,.6), 0 0 0 2px rgba(255,255,255,.08) inset;
+      background: #000;
+      position: relative;
+    }
+
     iframe {
       border: none;
-      border-radius: 12px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .sub {
-      font-size: 1.4rem;
+      font-size: clamp(1.1rem, 3.2vw, 1.5rem);
       color: #ffcc00;
-      margin-top: 1.5rem;   /* separación debajo del video */
       opacity: 0;
       animation: fadeIn 2s ease 2s forwards;
+      text-shadow: 0 2px 8px rgba(0,0,0,.5);
+      max-width: 90vw;
     }
 
     @keyframes fadeIn {
@@ -60,21 +77,21 @@
 
   <h1>🎄 Feliz Navidad 🎄</h1>
 
-  <!-- Video de YouTube -->
-  <iframe width="560" height="315"
-    src="https://www.youtube.com/embed/eBGIQ7ZuuiU?autoplay=1&rel=0"
-    title="YouTube video player"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-    allowfullscreen>
-  </iframe>
+  <div class="video-wrapper">
+    <iframe
+      src="https://www.youtube.com/embed/eBGIQ7ZuuiU?autoplay=1&rel=0&mute=0"
+      title="YouTube video player"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>
 
-  <!-- Texto DEBAJO del video -->
   <p class="sub">Ups... esa no era la canción 😅</p>
 
-  <canvas id="confetti"></canvas>
+  <canvas id="confetti" aria-hidden="true"></canvas>
 
   <script>
-    // --- Confeti simple ---
+    // ===== Confeti mejorado =====
     const canvas = document.getElementById('confetti');
     const ctx = canvas.getContext('2d');
     let W = canvas.width = window.innerWidth;
@@ -85,24 +102,32 @@
       H = canvas.height = window.innerHeight;
     });
 
-    const colors = ['#ff4d4d', '#ffcc00', '#4dff88', '#4db8ff', '#ff66ff', '#ffffff'];
+    const colors = ['#ff4d4d', '#ffcc00', '#4dff88', '#4db8ff', '#ff66ff', '#ffffff', '#ffa64d'];
     const pieces = [];
+    const TIPOS = ['rect', 'circle', 'ribbon'];
 
     function createPiece() {
+      const tipo = TIPOS[Math.floor(Math.random() * TIPOS.length)];
       return {
         x: Math.random() * W,
         y: Math.random() * -H,
-        size: Math.random() * 8 + 4,
+        size: Math.random() * 8 + 5,
         color: colors[Math.floor(Math.random() * colors.length)],
-        speedY: Math.random() * 3 + 2,
-        speedX: Math.random() * 2 - 1,
+        speedY: Math.random() * 2.5 + 1.8,
+        speedX: Math.random() * 2.2 - 1.1,
         rotation: Math.random() * Math.PI * 2,
-        rotationSpeed: Math.random() * 0.1 - 0.05
+        rotationSpeed: Math.random() * 0.12 - 0.06,
+        tipo,
+        wobble: Math.random() * Math.PI * 2,
+        wobbleSpeed: Math.random() * 0.05 + 0.02
       };
     }
 
-    for (let i = 0; i < 150; i++) {
-      pieces.push(createPiece());
+    const CANTIDAD = 220;
+    for (let i = 0; i < CANTIDAD; i++) {
+      const p = createPiece();
+      p.y = Math.random() * H;
+      pieces.push(p);
     }
 
     function draw() {
@@ -110,19 +135,32 @@
 
       pieces.forEach(p => {
         p.y += p.speedY;
-        p.x += p.speedX;
+        p.wobble += p.wobbleSpeed;
+        p.x += p.speedX + Math.sin(p.wobble) * 0.6;
         p.rotation += p.rotationSpeed;
 
-        if (p.y > H + 20) {
-          p.y = -20;
+        if (p.y > H + 30) {
+          p.y = -30;
           p.x = Math.random() * W;
         }
+        if (p.x < -30) p.x = W + 30;
+        if (p.x > W + 30) p.x = -30;
 
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rotation);
         ctx.fillStyle = p.color;
-        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+
+        if (p.tipo === 'rect') {
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        } else if (p.tipo === 'circle') {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+        }
+
         ctx.restore();
       });
 
