@@ -1,1 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey, Mp ✿</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde-bosque: #1f4d3a;
+    --verde-oscuro: #16382a;
+    --verde-medio: #2e6b4e;
+    --rojo: #b83b3b;
+    --rojo-hover: #9e2f2f;
+    --crema: #f3e5ab;
+    --dorado: #e6c86e;
+    --beige: #f8f4e8;
+    --papel: #fffdf7;
+    --tinta: #2d3a32;
+  }
+  *{ box-sizing: border-box; margin: 0; padding: 0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    font-family: 'Quicksand', sans-serif;
+    background: var(--beige);
+    color: var(--tinta);
+    overflow-x: hidden;
+  }
 
+  /* Nieve */
+  #nieve{
+    position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden;
+  }
+  .copo{
+    position: absolute; top: -20px;
+    color: #fff; opacity: .8;
+    animation: caer linear forwards;
+    user-select: none;
+  }
+  @keyframes caer{
+    to{ transform: translateY(115vh) rotate(300deg); opacity: 0; }
+  }
+
+  main{
+    max-width: 920px; margin: 0 auto; padding: 40px 20px 20px;
+    position: relative; z-index: 10;
+  }
+  section{
+    background: var(--papel);
+    border-radius: 14px;
+    padding: 32px 28px;
+    margin: 26px 0;
+    position: relative;
+    box-shadow: 0 8px 24px rgba(31,77,58,.10);
+    border: 1px solid #e8dfc8;
+    transform: rotate(-0.3deg);
+    animation: subir .5s ease both;
+  }
+  section:nth-child(even){ transform: rotate(0.4deg); }
+  @keyframes subir{
+    from{ opacity: 0; transform: translateY(20px) rotate(0deg); }
+    to{ opacity: 1; }
+  }
+  section::before{
+    content:''; position:absolute; top:-8px; left:32px;
+    width:76px; height:16px; background: rgba(230,200,110,.55);
+    transform: rotate(-2deg); border-radius: 2px;
+  }
+  h2{
+    font-family:'Caveat', cursive; font-size: 2.1rem; color: var(--verde-bosque);
+    margin-bottom: 8px;
+  }
+  .nota{
+    font-family:'Caveat', cursive; font-size:1.35rem; color: #4a6b57; line-height:1.4;
+  }
+  .grid{
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap:14px; margin-top:16px;
+  }
+  .card{
+    background:#fff; border-radius:10px; padding:15px 12px; cursor:pointer;
+    border: 1.5px dashed #a8c4a8; transition:.25s;
+    text-align:center; font-size:.95rem; font-weight:500;
+    color: var(--tinta);
+  }
+  .card:hover{
+    transform: translateY(-3px) rotate(-1deg);
+    background: #f3f8ef; border-color: var(--verde-bosque);
+  }
+  .card .emoji{ font-size:1.7rem; display:block; margin-bottom:6px; }
+  .card.revelado{
+    background: var(--verde-bosque); color:#fff; border-style:solid; border-color: var(--verde-bosque);
+  }
+
+  /* Gatito */
+  #gatito{
+    font-size: 4.2rem; text-align:center; cursor:pointer; user-select:none;
+    transition: transform .2s; display:block; margin: 12px auto;
+  }
+  #gatito:active{ transform: scale(0.9); }
+  #gatitoMsg{
+    text-align:center; font-family:'Caveat', cursive;
+    font-size:1.5rem; color:var(--rojo); min-height:2rem;
+  }
+  #siestaBtn{
+    display:block; margin: 18px auto 0; padding:10px 24px; border:none;
+    background: var(--verde-bosque); color: #fff; border-radius: 25px;
+    font-family:'Quicksand', sans-serif; font-weight:600; cursor:pointer;
+    transition: .2s;
+  }
+  #siestaBtn:hover{ background: var(--verde-medio); }
+
+  /* Modo siesta */
+  body.siesta{ background: #141915; color: #e0e0e0; }
+  body.siesta section{ background:#1e2620; color:#e0e0e0; box-shadow:none; border-color:#334035; }
+  body.siesta h2{ color: #9fc4a8; }
+  body.siesta .nota{ color: #b8ccbc; }
+  body.siesta .card{ background:#27332a; color:#e0e0e0; border-color:#4c6352; }
+  .zzz{
+    position:fixed; top:40%; left:50%; font-size:2rem; opacity:0;
+    pointer-events:none; animation: flotar 3s ease-out forwards; z-index:60;
+  }
+  @keyframes flotar{
+    to{ transform: translateY(-120px); opacity:0; }
+    50%{ opacity:1; }
+  }
+
+  /* Carta */
+  .carta{
+    background: #fff; border:1px solid #e5dcc4; border-radius:10px;
+    padding: 22px; font-family:'Caveat', cursive; font-size:1.3rem;
+    line-height:1.6; display:none; margin-top:14px; color: var(--tinta);
+  }
+  .carta.abierta{ display:block; animation: aparecer .5s ease; }
+  @keyframes aparecer{
+    from{ opacity:0; transform: translateY(10px); }
+    to{ opacity:1; transform:none; }
+  }
+  #abrirCarta{
+    display:inline-block; margin-top:10px; padding:11px 22px; border:none;
+    background: var(--rojo); color: #fff; border-radius: 25px;
+    font-weight:600; cursor:pointer; transition: .2s;
+  }
+  #abrirCarta:hover{ background: var(--rojo-hover); }
+
+  footer{
+    text-align:center; padding: 36px 20px 50px;
+    font-family:'Caveat', cursive; color: #4a6b57; font-size:1.25rem;
+  }
+  footer .regalos{ font-size: 1.7rem; margin-bottom: 6px; letter-spacing: 6px; }
+</style>
+</head>
+<body>
+
+<div id="nieve" aria-hidden="true"></div>
+
+<main>
+
+  <section id="inicio">
+    <h2>Hey, Mp ✿</h2>
+    <p class="nota">Esto no es un PDF aburrido ni un mensaje que se pierde en una carpeta.<br>Es un lugar pequeño, hecho a mano, con algunas cositas que quizá te saquen una sonrisa. Tómate tu tiempo, hay secretos escondidos.</p>
+  </section>
+
+  <section>
+    <h2>🎸 Soundtrack</h2>
+    <p class="nota">Tus bandas y tus ritmos. Toca cada cassette para ver qué sale.</p>
+    <div class="grid" id="musica"></div>
+  </section>
+
+  <section>
+    <h2>🥷 Nostalgia</h2>
+    <p class="nota">Ninjago, Kipo, Guardianes… y esos juegos que se quedaron contigo.</p>
+    <div class="grid" id="nostalgia"></div>
+  </section>
+
+  <section>
+    <h2>🐈 Compañía</h2>
+    <p class="nota">Este gatito también es parte del regalo. Acarícialo (toca varias veces).</p>
+    <span id="gatito" title="acaríciame">🐱</span>
+    <p id="gatitoMsg">…</p>
+    <button id="siestaBtn">😴 Modo siesta</button>
+  </section>
+
+  <section>
+    <h2>🍫 Antojitos</h2>
+    <p class="nota">Porque dormir y comer son prioridades correctas.</p>
+    <div class="grid" id="comida"></div>
+  </section>
+
+  <section>
+    <h2>💌 Sorpresa</h2>
+    <p class="nota">Y al final… una carta.</p>
+    <button id="abrirCarta">Abrir carta ✿</button>
+    <div class="carta" id="carta">
+      <p>Querida Mp:</p>
+      <p>Ojalá este pequeño rincón te recuerde que alguien te pensó con cariño: en tus canciones, en tus series de infancia, en tus juegos, en tus antojitos y hasta en los gatos.</p>
+      <p>Que este año traiga más siestas buenas, más comida rica, más rock, más Ninjago y menos días aburridos. 💚</p>
+      <p style="text-align:right">— con cariño, alguien que te aprecia ♡</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="regalos">🎁 🎄 ⭐ 🎁</div>
+  made with a little bit of affection ♡
+</footer>
+
+<script>
+  // ===== NIEVE =====
+  const nieve = document.getElementById('nieve');
+  const simbolos = ['❄', '❅', '❆', '•', '✦'];
+  function crearCopo(){
+    const c = document.createElement('span');
+    c.className = 'copo';
+    c.textContent = simbolos[Math.floor(Math.random()*simbolos.length)];
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.fontSize = (8 + Math.random()*14) + 'px';
+    c.style.animationDuration = (7 + Math.random()*9) + 's';
+    c.style.opacity = (0.35 + Math.random()*0.55).toFixed(2);
+    nieve.appendChild(c);
+    setTimeout(()=> c.remove(), 17000);
+  }
+  for(let i=0;i<35;i++) crearCopo();
+  setInterval(crearCopo, 450);
+
+  // ===== DATOS DE MP =====
+  const musica = [
+    ['🎸','Rock (todo tipo)','“Sube el volumen, Mp.”'],
+    ['🎤','Hip hop','“Para los días con energía.”'],
+    ['🎷','Jazz','“Para desconectar.”'],
+    ['🎧','R&B','“Suave.”'],
+    ['✨','Electric Light Orchestra','“Un clásico que no falla.”'],
+    ['⚡','Van Halen','“Riff y listo.”']
+  ];
+  const nostalgia = [
+    ['🥷','Ninjago','“Tu infancia entera. MUY importante.”'],
+    ['🦊','Kipo','“Aventura y buena vibra.”'],
+    ['🚀','Guardianes de la Galaxia','“Mixtape espacial.”'],
+    ['🏫','Bully','“El colegio, pero divertido.”'],
+    ['🚗','GTA','“Caos controlado.”'],
+    ['🤠','RDR','“Vaqueros y nostalgia.”'],
+    ['🎖️','COD','“Acción.”'],
+    ['🏃','Rayman','“Plataformas.”'],
+    ['🧟','The Walking Dead','“Decisiones difíciles.”'],
+    ['🗡️','Assassin\'s Creed','“Historia y sigilo.”']
+  ];
+  const comida = [
+    ['🍲','Ajiaco','“Sí, por favor.”'],
+    ['🍝','Lasaña','“Porción doble.”'],
+    ['🍫','Chocolate negro','“El dulce favorito.”'],
+    ['🍬','Gomitas','“Siempre.”']
+  ];
+
+  function render(id, datos){
+    const cont = document.getElementById(id);
+    datos.forEach(([emoji, nombre, msg])=>{
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.innerHTML = `<span class="emoji">${emoji}</span>${nombre}`;
+      div.addEventListener('click', ()=>{
+        if(div.classList.contains('revelado')){
+          div.classList.remove('revelado');
+          div.innerHTML = `<span class="emoji">${emoji}</span>${nombre}`;
+        } else {
+          div.classList.add('revelado');
+          div.innerHTML = `<span class="emoji">${emoji}</span>${msg}`;
+        }
+      });
+      cont.appendChild(div);
+    });
+  }
+  render('musica', musica);
+  render('nostalgia', nostalgia);
+  render('comida', comida);
+
+  // ===== GATITO =====
+  const gatito = document.getElementById('gatito');
+  const gatitoMsg = document.getElementById('gatitoMsg');
+  const frases = ['Mrrr… 🐾','Purrr 😽','Miau miau 💚','*se acurruca*','*ronronea*','Zzz… 😴'];
+  let toques = 0;
+  gatito.addEventListener('click', ()=>{
+    toques++;
+    gatitoMsg.textContent = frases[toques % frases.length];
+    gatito.style.transform = 'scale(1.2)';
+    setTimeout(()=> gatito.style.transform = 'scale(1)', 180);
+    if(toques === 7){
+      gatitoMsg.textContent = '¡Ya me acariciaron mucho! Gracias, Mp 🐱💚';
+    }
+  });
+
+  // ===== MODO SIESTA =====
+  document.getElementById('siestaBtn').addEventListener('click', ()=>{
+    document.body.classList.toggle('siesta');
+    if(document.body.classList.contains('siesta')){
+      for(let i=0;i<5;i++){
+        const z = document.createElement('span');
+        z.className = 'zzz';
+        z.textContent = '💤';
+        z.style.left = (40 + Math.random()*20) + '%';
+        z.style.top = (40 + Math.random()*20) + '%';
+        z.style.animationDelay = (i*0.2)+'s';
+        document.body.appendChild(z);
+        setTimeout(()=> z.remove(), 3000);
+      }
+    }
+  });
+
+  // ===== CARTA =====
+  document.getElementById('abrirCarta').addEventListener('click', ()=>{
+    document.getElementById('carta').classList.toggle('abierta');
+  });
+</script>
+</body>
+</html>
