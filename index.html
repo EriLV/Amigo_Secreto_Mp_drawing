@@ -3,22 +3,140 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Botón Navidad</title>
+<title>¡Felices fiestas, Mp! 🎄</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
+    --verde-bosque: #1f4d3a;
+    --verde-oscuro: #16382a;
+    --verde-medio: #2e6b4e;
     --rojo: #b83b3b;
     --rojo-hover: #9e2f2f;
+    --crema: #f3e5ab;
+    --dorado: #e6c86e;
   }
+  *{ box-sizing: border-box; margin: 0; padding: 0; }
+
   body{
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 100vh;
-    margin: 0;
-    background: #1f4d3a;
+    background: radial-gradient(circle at 80% 20%, #2a5c46 0%, var(--verde-bosque) 45%, var(--verde-oscuro) 100%);
+    color: #fff;
+    font-family: 'Quicksand', sans-serif;
+    overflow: hidden;
+    position: relative;
+    padding: 20px;
   }
 
+  /* Círculos decorativos de fondo */
+  body::before,
+  body::after{
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  body::before{
+    right: -120px; top: -120px;
+    width: 420px; height: 420px;
+    border: 45px solid rgba(255,255,255,.04);
+  }
+  body::after{
+    left: -80px; bottom: -80px;
+    width: 300px; height: 300px;
+    border: 30px solid rgba(255,255,255,.03);
+  }
+
+  /* ===== LUCES SUPERIORES ===== */
+  .luces-top{
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-around;
+    padding: 0 10%;
+    pointer-events: none;
+  }
+  .luces-top span{
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0,0,0,.35);
+    animation: brillar 1.8s infinite alternate;
+    position: relative;
+    top: -9px;
+  }
+  .luces-top span:nth-child(odd){ animation-delay: .4s; }
+  .luces-top span:nth-child(3n){ animation-delay: .9s; }
+  @keyframes brillar{
+    from{ opacity: .75; transform: scale(.95); }
+    to{ opacity: 1; transform: scale(1.08); }
+  }
+
+  /* ===== NIEVE ===== */
+  #nieve{
+    position: absolute; inset: 0;
+    pointer-events: none; overflow: hidden;
+  }
+  .copo{
+    position: absolute; top: -20px;
+    color: #fff; opacity: .8;
+    animation: caer linear forwards;
+    user-select: none;
+  }
+  @keyframes caer{
+    to{ transform: translateY(115vh) rotate(300deg); opacity: 0; }
+  }
+
+  /* ===== CONTENIDO CENTRAL ===== */
+  .contenido{
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 820px;
+    padding: 0 10px;
+  }
+
+  .contenido h1{
+    font-family: 'Caveat', cursive;
+    font-size: clamp(2.6rem, 8vw, 5rem);
+    font-weight: 700;
+    color: var(--crema);
+    line-height: 1.05;
+    text-shadow: 0 3px 0 rgba(0,0,0,.18);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .contenido h1 .arbol{
+    font-size: .78em;
+    display: inline-block;
+    animation: balanceo 3s ease-in-out infinite;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,.25));
+  }
+  @keyframes balanceo{
+    0%,100%{ transform: rotate(-4deg); }
+    50%{ transform: rotate(4deg); }
+  }
+
+  .subtitulo-1{
+    font-family: 'Caveat', cursive;
+    font-size: clamp(1.3rem, 3vw, 1.75rem);
+    color: #e9f2e6;
+    margin-top: 14px;
+    opacity: .95;
+  }
+  .subtitulo-2{
+    font-size: clamp(.95rem, 2vw, 1.1rem);
+    color: #d5e4d0;
+    margin-top: 12px;
+    font-weight: 400;
+    letter-spacing: .3px;
+  }
+
+  /* ===== BOTÓN ===== */
   .btn-navidad{
     display: inline-block;
     margin-top: 38px;
@@ -35,15 +153,39 @@
     box-shadow: 0 10px 24px rgba(0,0,0,.28), inset 0 2px 4px rgba(255,255,255,.2);
     transition: transform .2s, box-shadow .2s, background .2s;
     position: relative;
+    overflow: hidden;
   }
+
+  /* Brillo que recorre el botón */
+  .btn-navidad::before{
+    content: '';
+    position: absolute;
+    top: 0; left: -60%;
+    width: 50%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,.35), transparent);
+    transform: skewX(-20deg);
+    animation: brillo 3s infinite;
+  }
+  @keyframes brillo{
+    0%{ left: -60%; }
+    60%{ left: 130%; }
+    100%{ left: 130%; }
+  }
+
   .btn-navidad .estrellas{
     position: absolute;
     font-size: 1.1em;
     top: 50%;
     transform: translateY(-50%);
+    animation: parpadear 1.5s infinite alternate;
   }
   .btn-navidad .estrellas.izq{ left: 16px; }
-  .btn-navidad .estrellas.der{ right: 16px; }
+  .btn-navidad .estrellas.der{ right: 16px; animation-delay: .5s; }
+  @keyframes parpadear{
+    from{ opacity: .6; transform: translateY(-50%) scale(.9); }
+    to{ opacity: 1; transform: translateY(-50%) scale(1.1); }
+  }
+
   .btn-navidad small{
     display: block;
     font-family: 'Quicksand', sans-serif;
@@ -54,6 +196,7 @@
     opacity: .9;
     text-transform: lowercase;
   }
+
   .btn-navidad:hover{
     transform: translateY(-3px) scale(1.02);
     background: linear-gradient(180deg, #cf5555 0%, var(--rojo-hover) 100%);
@@ -64,16 +207,57 @@
 </head>
 <body>
 
-<button class="btn-navidad" id="irNavidad">
-  <span class="estrellas izq" aria-hidden="true">✨</span>
-  Abrir tu pequeño regalo
-  <span class="estrellas der" aria-hidden="true">✨</span>
-  <small>toca aquí para descubrirlo ↓</small>
-</button>
+<!-- Luces superiores -->
+<div class="luces-top" aria-hidden="true">
+  <span style="background:#e04f5f;"></span>
+  <span style="background:#e5b84b;"></span>
+  <span style="background:#58c48f;"></span>
+  <span style="background:#e04f5f;"></span>
+  <span style="background:#e5b84b;"></span>
+  <span style="background:#58c48f;"></span>
+  <span style="background:#e04f5f;"></span>
+</div>
+
+<!-- Nieve -->
+<div id="nieve" aria-hidden="true"></div>
+
+<!-- Contenido -->
+<div class="contenido">
+  <h1>
+    ¡Felices fiestas, Mp!
+    <span class="arbol" aria-hidden="true">🎄</span>
+  </h1>
+  <p class="subtitulo-1">Un pequeño rincón preparado con cariño.</p>
+  <p class="subtitulo-2">Que estos días estén llenos de momentos bonitos.</p>
+
+  <button class="btn-navidad" id="irNavidad">
+    <span class="estrellas izq" aria-hidden="true">✨</span>
+    Abrir tu pequeño regalo
+    <span class="estrellas der" aria-hidden="true">✨</span>
+    <small>toca aquí para descubrirlo ↓</small>
+  </button>
+</div>
 
 <script>
+  // ===== NIEVE =====
+  const nieve = document.getElementById('nieve');
+  const simbolos = ['❄', '❅', '❆', '•', '✦'];
+  function crearCopo(){
+    const c = document.createElement('span');
+    c.className = 'copo';
+    c.textContent = simbolos[Math.floor(Math.random()*simbolos.length)];
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.fontSize = (8 + Math.random()*14) + 'px';
+    c.style.animationDuration = (7 + Math.random()*9) + 's';
+    c.style.opacity = (0.35 + Math.random()*0.55).toFixed(2);
+    nieve.appendChild(c);
+    setTimeout(()=> c.remove(), 17000);
+  }
+  for(let i=0;i<35;i++) crearCopo();
+  setInterval(crearCopo, 450);
+
+  // ===== BOTÓN =====
   document.getElementById('irNavidad').addEventListener('click', ()=>{
-    // Redirige a la página de la sorpresa
     window.location.href = 'sorpresa.html';
   });
 </script>
