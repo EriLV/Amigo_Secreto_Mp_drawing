@@ -73,57 +73,6 @@
   .nota{
     font-family:'Caveat', cursive; font-size:1.35rem; color: #4a6b57; line-height:1.4;
   }
-  .grid{
-    display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap:14px; margin-top:16px;
-  }
-  .card{
-    background:#fff; border-radius:10px; padding:15px 12px; cursor:pointer;
-    border: 1.5px dashed #a8c4a8; transition:.25s;
-    text-align:center; font-size:.95rem; font-weight:500;
-    color: var(--tinta);
-  }
-  .card:hover{
-    transform: translateY(-3px) rotate(-1deg);
-    background: #f3f8ef; border-color: var(--verde-bosque);
-  }
-  .card .emoji{ font-size:1.7rem; display:block; margin-bottom:6px; }
-  .card.revelado{
-    background: var(--verde-bosque); color:#fff; border-style:solid; border-color: var(--verde-bosque);
-  }
-
-  /* Gatito */
-  #gatito{
-    font-size: 4.2rem; text-align:center; cursor:pointer; user-select:none;
-    transition: transform .2s; display:block; margin: 12px auto;
-  }
-  #gatito:active{ transform: scale(0.9); }
-  #gatitoMsg{
-    text-align:center; font-family:'Caveat', cursive;
-    font-size:1.5rem; color:var(--rojo); min-height:2rem;
-  }
-  #siestaBtn{
-    display:block; margin: 18px auto 0; padding:10px 24px; border:none;
-    background: var(--verde-bosque); color: #fff; border-radius: 25px;
-    font-family:'Quicksand', sans-serif; font-weight:600; cursor:pointer;
-    transition: .2s;
-  }
-  #siestaBtn:hover{ background: var(--verde-medio); }
-
-  /* Modo siesta */
-  body.siesta{ background: #141915; color: #e0e0e0; }
-  body.siesta section{ background:#1e2620; color:#e0e0e0; box-shadow:none; border-color:#334035; }
-  body.siesta h2{ color: #9fc4a8; }
-  body.siesta .nota{ color: #b8ccbc; }
-  body.siesta .card{ background:#27332a; color:#e0e0e0; border-color:#4c6352; }
-  .zzz{
-    position:fixed; top:40%; left:50%; font-size:2rem; opacity:0;
-    pointer-events:none; animation: flotar 3s ease-out forwards; z-index:60;
-  }
-  @keyframes flotar{
-    to{ transform: translateY(-120px); opacity:0; }
-    50%{ opacity:1; }
-  }
 
   /* Carta */
   .carta{
@@ -163,32 +112,6 @@ Que nunca te falten la buena música, buenos juegos, comida deliciosa y motivos 
   </section>
 
   <section>
-    <h2>🎸 Soundtrack</h2>
-    <p class="nota">Tus bandas y tus ritmos. Toca cada cassette para ver qué sale.</p>
-    <div class="grid" id="musica"></div>
-  </section>
-
-  <section>
-    <h2>🥷 Nostalgia</h2>
-    <p class="nota">Ninjago, Kipo, Guardianes… y esos juegos que se quedaron contigo.</p>
-    <div class="grid" id="nostalgia"></div>
-  </section>
-
-  <section>
-    <h2>🐈 Compañía</h2>
-    <p class="nota">Este gatito también es parte del regalo. Acarícialo (toca varias veces).</p>
-    <span id="gatito" title="acaríciame">🐱</span>
-    <p id="gatitoMsg">…</p>
-    <button id="siestaBtn">😴 Modo siesta</button>
-  </section>
-
-  <section>
-    <h2>🍫 Antojitos</h2>
-    <p class="nota">Porque dormir y comer son prioridades correctas.</p>
-    <div class="grid" id="comida"></div>
-  </section>
-
-  <section>
     <h2>💌 Sorpresa</h2>
     <p class="nota">Y al final… una carta.</p>
     <button id="abrirCarta">Abrir carta ✿</button>
@@ -224,88 +147,6 @@ Que nunca te falten la buena música, buenos juegos, comida deliciosa y motivos 
   }
   for(let i=0;i<35;i++) crearCopo();
   setInterval(crearCopo, 450);
-
-  // ===== DATOS DE MP =====
-  const musica = [
-    ['🎸','Rock (todo tipo)','“Sube el volumen, Mp.”'],
-    ['🎤','Hip hop','“Para los días con energía.”'],
-    ['🎷','Jazz','“Para desconectar.”'],
-    ['🎧','R&B','“Suave.”'],
-    ['✨','Electric Light Orchestra','“Un clásico que no falla.”'],
-    ['⚡','Van Halen','“Riff y listo.”']
-  ];
-  const nostalgia = [
-    ['🥷','Ninjago','“Tu infancia entera. MUY importante.”'],
-    ['🦊','Kipo','“Aventura y buena vibra.”'],
-    ['🚀','Guardianes de la Galaxia','“Mixtape espacial.”'],
-    ['🏫','Bully','“El colegio, pero divertido.”'],
-    ['🚗','GTA','“Caos controlado.”'],
-    ['🤠','RDR','“Vaqueros y nostalgia.”'],
-    ['🎖️','COD','“Acción.”'],
-    ['🏃','Rayman','“Plataformas.”'],
-    ['🧟','The Walking Dead','“Decisiones difíciles.”'],
-    ['🗡️','Assassin\'s Creed','“Historia y sigilo.”']
-  ];
-  const comida = [
-    ['🍲','Ajiaco','“Sí, por favor.”'],
-    ['🍝','Lasaña','“Porción doble.”'],
-    ['🍫','Chocolate negro','“El dulce favorito.”'],
-    ['🍬','Gomitas','“Siempre.”']
-  ];
-
-  function render(id, datos){
-    const cont = document.getElementById(id);
-    datos.forEach(([emoji, nombre, msg])=>{
-      const div = document.createElement('div');
-      div.className = 'card';
-      div.innerHTML = `<span class="emoji">${emoji}</span>${nombre}`;
-      div.addEventListener('click', ()=>{
-        if(div.classList.contains('revelado')){
-          div.classList.remove('revelado');
-          div.innerHTML = `<span class="emoji">${emoji}</span>${nombre}`;
-        } else {
-          div.classList.add('revelado');
-          div.innerHTML = `<span class="emoji">${emoji}</span>${msg}`;
-        }
-      });
-      cont.appendChild(div);
-    });
-  }
-  render('musica', musica);
-  render('nostalgia', nostalgia);
-  render('comida', comida);
-
-  // ===== GATITO =====
-  const gatito = document.getElementById('gatito');
-  const gatitoMsg = document.getElementById('gatitoMsg');
-  const frases = ['Mrrr… 🐾','Purrr 😽','Miau miau 💚','*se acurruca*','*ronronea*','Zzz… 😴'];
-  let toques = 0;
-  gatito.addEventListener('click', ()=>{
-    toques++;
-    gatitoMsg.textContent = frases[toques % frases.length];
-    gatito.style.transform = 'scale(1.2)';
-    setTimeout(()=> gatito.style.transform = 'scale(1)', 180);
-    if(toques === 7){
-      gatitoMsg.textContent = '¡Ya me acariciaron mucho! Gracias, Mp 🐱💚';
-    }
-  });
-
-  // ===== MODO SIESTA =====
-  document.getElementById('siestaBtn').addEventListener('click', ()=>{
-    document.body.classList.toggle('siesta');
-    if(document.body.classList.contains('siesta')){
-      for(let i=0;i<5;i++){
-        const z = document.createElement('span');
-        z.className = 'zzz';
-        z.textContent = '💤';
-        z.style.left = (40 + Math.random()*20) + '%';
-        z.style.top = (40 + Math.random()*20) + '%';
-        z.style.animationDelay = (i*0.2)+'s';
-        document.body.appendChild(z);
-        setTimeout(()=> z.remove(), 3000);
-      }
-    }
-  });
 
   // ===== CARTA =====
   document.getElementById('abrirCarta').addEventListener('click', ()=>{
