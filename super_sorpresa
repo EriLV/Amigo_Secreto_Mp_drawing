@@ -1,1 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Super Sorpresa 🎄</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0b1a2b;
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      text-align: center;
+    }
 
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .sub {
+      font-size: 1.4rem;
+      color: #ffcc00;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeIn 2s ease 2s forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    iframe {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎄 Feliz Navidad 🎄</h1>
+  <p class="sub">Ups... esa no era la canción 😅</p>
+
+  <!-- Video de YouTube -->
+  <iframe width="560" height="315"
+    src="https://www.youtube.com/embed/eBGIQ7ZuuiU?autoplay=1&rel=0"
+    title="YouTube video player"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+  </iframe>
+
+  <canvas id="confetti"></canvas>
+
+  <script>
+    // --- Confeti simple ---
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = window.innerWidth;
+    let H = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    });
+
+    const colors = ['#ff4d4d', '#ffcc00', '#4dff88', '#4db8ff', '#ff66ff', '#ffffff'];
+    const pieces = [];
+
+    function createPiece() {
+      return {
+        x: Math.random() * W,
+        y: Math.random() * -H,
+        size: Math.random() * 8 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 3 + 2,
+        speedX: Math.random() * 2 - 1,
+        rotation: Math.random() * Math.PI * 2,
+        rotationSpeed: Math.random() * 0.1 - 0.05
+      };
+    }
+
+    for (let i = 0; i < 150; i++) {
+      pieces.push(createPiece());
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+
+      pieces.forEach(p => {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        p.rotation += p.rotationSpeed;
+
+        if (p.y > H + 20) {
+          p.y = -20;
+          p.x = Math.random() * W;
+        }
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        ctx.restore();
+      });
+
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+  </script>
+
+</body>
+</html>
