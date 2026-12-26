@@ -27,15 +27,28 @@
     overflow-x: hidden;
   }
 
-  /* ===== HEADER TEMÁTICO ===== */
+  /* ===== PORTADA / HERO (ocupa toda la pantalla al inicio) ===== */
   header.hero{
     position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background: radial-gradient(circle at 80% 20%, #2a5c46 0%, var(--verde-bosque) 45%, var(--verde-oscuro) 100%);
     color: #fff;
     text-align: center;
-    padding: 80px 20px 90px;
+    padding: 60px 20px;
     overflow: hidden;
-    border-bottom: 4px solid #e8dfc8;
+    transition: opacity .6s ease, transform .6s ease, min-height .6s ease;
+  }
+  header.hero.oculto{
+    opacity: 0;
+    transform: translateY(-40px);
+    pointer-events: none;
+    min-height: 0;
+    padding: 0;
+    height: 0;
+    overflow: hidden;
   }
   header.hero::after{
     content: '';
@@ -56,7 +69,6 @@
     pointer-events: none;
   }
 
-  /* Luces colgantes arriba */
   .luces-top{
     position: absolute; top: 0; left: 0; right: 0;
     display: flex; justify-content: space-around;
@@ -120,7 +132,6 @@
     letter-spacing: .3px;
   }
 
-  /* Botón rojo grande */
   .btn-navidad{
     display: inline-block;
     margin-top: 38px;
@@ -163,7 +174,7 @@
   }
   .btn-navidad:active{ transform: scale(.97); }
 
-  /* Copos de nieve */
+  /* Nieve */
   #nieve{
     position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden;
   }
@@ -178,9 +189,19 @@
     to{ transform: translateY(115vh) rotate(300deg); opacity: 0; }
   }
 
-  /* ===== SECCIONES SCRAPBOOK ===== */
+  /* ===== PÁGINA DE SORPRESA (oculta al inicio) ===== */
+  #paginaSorpresa{
+    display: none;
+    opacity: 0;
+    transition: opacity .6s ease;
+  }
+  #paginaSorpresa.visible{
+    display: block;
+    opacity: 1;
+  }
+
   main{
-    max-width: 920px; margin: -30px auto 0; padding: 0 20px 40px;
+    max-width: 920px; margin: 0 auto; padding: 40px 20px 20px;
     position: relative; z-index: 10;
   }
   section{
@@ -192,8 +213,13 @@
     box-shadow: 0 8px 24px rgba(31,77,58,.10);
     border: 1px solid #e8dfc8;
     transform: rotate(-0.3deg);
+    animation: subir .5s ease both;
   }
   section:nth-child(even){ transform: rotate(0.4deg); }
+  @keyframes subir{
+    from{ opacity: 0; transform: translateY(20px) rotate(0deg); }
+    to{ opacity: 1; }
+  }
   section::before{
     content:''; position:absolute; top:-8px; left:32px;
     width:76px; height:16px; background: rgba(230,200,110,.55);
@@ -285,11 +311,10 @@
 </head>
 <body>
 
-<!-- Nieve global -->
 <div id="nieve" aria-hidden="true"></div>
 
-<!-- HERO -->
-<header class="hero">
+<!-- PORTADA / HERO -->
+<header class="hero" id="portada">
   <div class="luces-top" aria-hidden="true">
     <span style="background:#e04f5f;"></span>
     <span style="background:#e5b84b;"></span>
@@ -317,57 +342,62 @@
   </div>
 </header>
 
-<main>
+<!-- PÁGINA DE SORPRESA (todo lo que pediste) -->
+<div id="paginaSorpresa">
 
-  <section id="inicio">
-    <h2>Hey, Mp ✿</h2>
-    <p class="nota">Esto no es un PDF aburrido ni un mensaje que se pierde en una carpeta.<br>Es un lugar pequeño, hecho a mano, con algunas cositas que quizá te saquen una sonrisa. Tómate tu tiempo, hay secretos escondidos.</p>
-  </section>
+  <main>
 
-  <section>
-    <h2>🎸 Soundtrack</h2>
-    <p class="nota">Tus bandas y tus ritmos. Toca cada cassette para ver qué sale.</p>
-    <div class="grid" id="musica"></div>
-  </section>
+    <section id="inicio">
+      <h2>Hey, Mp ✿</h2>
+      <p class="nota">Esto no es un PDF aburrido ni un mensaje que se pierde en una carpeta.<br>Es un lugar pequeño, hecho a mano, con algunas cositas que quizá te saquen una sonrisa. Tómate tu tiempo, hay secretos escondidos.</p>
+    </section>
 
-  <section>
-    <h2>🥷 Nostalgia</h2>
-    <p class="nota">Ninjago, Kipo, Guardianes… y esos juegos que se quedaron contigo.</p>
-    <div class="grid" id="nostalgia"></div>
-  </section>
+    <section>
+      <h2>🎸 Soundtrack</h2>
+      <p class="nota">Tus bandas y tus ritmos. Toca cada cassette para ver qué sale.</p>
+      <div class="grid" id="musica"></div>
+    </section>
 
-  <section>
-    <h2>🐈 Compañía</h2>
-    <p class="nota">Este gatito también es parte del regalo. Acarícialo (toca varias veces).</p>
-    <span id="gatito" title="acaríciame">🐱</span>
-    <p id="gatitoMsg">…</p>
-    <button id="siestaBtn">😴 Modo siesta</button>
-  </section>
+    <section>
+      <h2>🥷 Nostalgia</h2>
+      <p class="nota">Ninjago, Kipo, Guardianes… y esos juegos que se quedaron contigo.</p>
+      <div class="grid" id="nostalgia"></div>
+    </section>
 
-  <section>
-    <h2>🍫 Antojitos</h2>
-    <p class="nota">Porque dormir y comer son prioridades correctas.</p>
-    <div class="grid" id="comida"></div>
-  </section>
+    <section>
+      <h2>🐈 Compañía</h2>
+      <p class="nota">Este gatito también es parte del regalo. Acarícialo (toca varias veces).</p>
+      <span id="gatito" title="acaríciame">🐱</span>
+      <p id="gatitoMsg">…</p>
+      <button id="siestaBtn">😴 Modo siesta</button>
+    </section>
 
-  <section>
-    <h2>💌 Sorpresa</h2>
-    <p class="nota">Y al final… una carta.</p>
-    <button id="abrirCarta">Abrir carta ✿</button>
-    <div class="carta" id="carta">
-      <p>Querida Mp:</p>
-      <p>Ojalá este pequeño rincón te recuerde que alguien te pensó con cariño: en tus canciones, en tus series de infancia, en tus juegos, en tus antojitos y hasta en los gatos.</p>
-      <p>Que este año traiga más siestas buenas, más comida rica, más rock, más Ninjago y menos días aburridos. 💚</p>
-      <p style="text-align:right">— con cariño, alguien que te aprecia ♡</p>
-    </div>
-  </section>
+    <section>
+      <h2>🍫 Antojitos</h2>
+      <p class="nota">Porque dormir y comer son prioridades correctas.</p>
+      <div class="grid" id="comida"></div>
+    </section>
 
-</main>
+    <section>
+      <h2>💌 Sorpresa</h2>
+      <p class="nota">Y al final… una carta.</p>
+      <button id="abrirCarta">Abrir carta ✿</button>
+      <div class="carta" id="carta">
+        <p>Querida Mp:</p>
+        <p>Ojalá este pequeño rincón te recuerde que alguien te pensó con cariño: en tus canciones, en tus series de infancia, en tus juegos, en tus antojitos y hasta en los gatos.</p>
+        <p>Que este año traiga más siestas buenas, más comida rica, más rock, más Ninjago y menos días aburridos. 💚</p>
+        <p style="text-align:right">— con cariño, alguien que te aprecia ♡</p>
+      </div>
+    </section>
 
-<footer>
-  <div class="regalos">🎁 🎄 ⭐ 🎁</div>
-  made with a little bit of affection ♡
-</footer>
+  </main>
+
+  <footer>
+    <div class="regalos">🎁 🎄 ⭐ 🎁</div>
+    made with a little bit of affection ♡
+  </footer>
+
+</div>
 
 <script>
   // ===== NIEVE =====
@@ -437,9 +467,22 @@
   render('nostalgia', nostalgia);
   render('comida', comida);
 
-  // ===== BOTÓN PRINCIPAL =====
+  // ===== BOTÓN PRINCIPAL: REVELA LA PÁGINA DE SORPRESA =====
   document.getElementById('irNavidad').addEventListener('click', ()=>{
-    document.getElementById('inicio').scrollIntoView({ behavior: 'smooth' });
+    const portada = document.getElementById('portada');
+    const sorpresa = document.getElementById('paginaSorpresa');
+
+    // Oculta la portada
+    portada.classList.add('oculto');
+
+    // Muestra la página de sorpresa
+    sorpresa.classList.add('visible');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Después de la transición, elimina la portada del flujo
+    setTimeout(()=>{
+      portada.style.display = 'none';
+    }, 650);
   });
 
   // ===== GATITO =====
